@@ -1,0 +1,299 @@
+\section{Results}\label{sec:results}
+\subsection{The model comparison}\label{sec:main}
+Table~\ref{tab:main} and Figure~\ref{fig:models} report the tuned zoo. Three facts stand out.
+
+\emph{Skill is small and the ranking does not survive.} In development, pooled AUCs range from 0.50 (single tree,
+AR, constant) to \devSVMauc{} (RBF SVM). Eight intervals exclude 0.5, with lower bounds of 0.501--0.517: the RBF
+SVM, QDA, the linear SVM, LDA, the lasso, the 5-layer MLP, the Kalman filter and the ensemble. Only QDA is (barely)
+better than the ridge logit on a paired test. In the final period the RBF SVM drops to
+\oosSVMauc{}, QDA to 0.513 and LDA to 0.512. The top of the development ranking is mostly the winner's curse: with 24
+models and intervals $\pm0.02$ wide, the maximum of 24 noisy draws is biased upward \cite{cawley}. The models that
+hold up are the boring ones: lasso and ridge logits, extra trees, kNN and the momentum rule, all around 0.51--0.52 in
+both periods. An equal-weight average of all tuned ML models is in the top third in both periods (0.522 and 0.513),
+which is what one expects when most models carry the same weak signal plus independent noise.
+
+\emph{Nothing beats a constant on probability quality.} The constant forecast has log loss \devMajLL{} and \oosMajLL{}.
+The best learners tie it (lasso, extra trees, momentum), and none improves on it. Accuracy is at most 52.4\% in
+development and 51.4\% out of sample, against 51.4\% and 50.0\% for always predicting ``up''. Overconfident models
+are punished hardest. Na\"ive Bayes (log loss $\approx1.0$) multiplies dozens of correlated likelihood ratios as if
+they were independent, and QDA estimates a separate 25-dimensional covariance per class.
+
+\emph{Within a quarter, the signal is real.} The mean of the per-quarter AUCs is higher than the pooled AUC for
+almost every model (typically 0.52--0.54 vs.\ 0.50--0.52), and the per-quarter AUC exceeds 0.5 in most quarters
+(Figure~\ref{fig:folds}). Ridge is above 0.5 in \foldWinRidge{} of 32 quarters and extra trees in \foldWinET{}
+(one-sided sign-test $p<10^{-4}$ for both). Pooling hurts because each model also carries a \emph{level}: the
+log-loss-optimal intercept reproduces the trailing year's share of up-days, and that share changes from quarter to
+quarter (Figure~\ref{fig:data}). A model that ranks hours correctly within every quarter but sits at the wrong level
+in some quarters loses AUC when the quarters are pooled. The Kalman filter shows the extreme case. Its slope is
+\emph{contrarian} within quarters (block AUC 0.44--0.45) but tracks the quarter's trend across quarters, so it ranks
+fourth in pooled development AUC for the wrong reason, and the ranking reverses in the final period.
+
+\begin{table}[!htbp]
+\centering
+\caption{Test performance of the tuned models. Pooled AUC with 95\% week-block bootstrap interval; Acc.\ =
+directional accuracy (\%); LL = log loss; Gap = mean in-sample minus mean per-quarter test AUC (the
+variance diagnostic of Section~\ref{sec:overfit}); Blk = per-quarter AUC averaged over the 16 quarters.}\label{tab:main}
+\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l cc rr rr c cc rr r@{}}
+\toprule
+& \multicolumn{6}{c}{Development 2019--2022 (\nDevRows{} hours)} && \multicolumn{5}{c}{Final out-of-sample 2023--2026 (\nOosRows{} hours)}\\
+\cmidrule(lr){2-7}\cmidrule(l){9-13}
+Model & AUC & 95\% CI & Acc. & LL & Gap & Blk && AUC & 95\% CI & Acc. & LL & Blk\\
+\midrule
+\input{tables/main_results}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_models.pdf}
+\caption{Pooled test AUC and 95\% week-block bootstrap intervals, by model family. The development ranking (left)
+does not carry over to the untouched final period (right).}\label{fig:models}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_folds.pdf}
+\caption{Test AUC in each quarterly block. Blue means the model ranks that quarter's up- and down-hours better than
+chance. Columns are far more alike than rows: what matters is the quarter, not the model.}\label{fig:folds}
+\end{figure}
+
+\subsection{Why flexible models do not win: variance and noisy selection}\label{sec:overfit}
+Figure~\ref{fig:overfit}(a) plots each model's in-sample AUC against its test AUC. The low-bias families sit far
+to the right. Boosted trees average 0.75--0.80 in-sample AUC, extra trees 0.71--0.78 and the RBF SVM 0.78--0.81, yet their
+test AUC is no higher than that of the ridge logit, whose in-sample AUC is only 0.58. With hourly BTC features the
+Bayes-optimal classifier is itself close to a coin flip. Any capacity beyond a few effective parameters is spent
+fitting noise. In bias--variance terms, these models trade a bias they do not have for variance they cannot afford.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_overfit.pdf}
+\caption{(a) In-sample vs.\ test AUC (means over the 16 development quarters): the horizontal distance to the
+diagonal is overfitting. (b) Validation AUC of the hyperparameters Optuna selected vs.\ realised test AUC: the
+vertical distance below the diagonal is optimism from selecting on a noisy validation block.}\label{fig:overfit}
+\end{figure}
+
+The complexity curves in Figure~\ref{fig:complexity} sweep one hyperparameter at a time (inner-train fit,
+8 development quarters) and show the classical picture only for single learners:
+\begin{itemize}[leftmargin=1.2em]
+\item A \textbf{single tree} improves up to depth 5 (test 0.541) and then decays to 0.51 as training AUC goes to 1.
+\item \textbf{kNN} with $k=1$ memorises the sample (train AUC 1.0, test 0.505). Test AUC rises monotonically with
+$k$ up to 4{,}000 neighbours (0.551), the point where kNN has become a smooth average over broad regimes.
+\item The \textbf{ridge logit} improves monotonically with the penalty (test 0.540 at $C=100$, 0.552 at
+$C=10^{-5}$). The best linear model is one whose coefficients are shrunk almost to zero, except for a few
+dominant directions.
+\item The \textbf{RBF SVM} shows the same trade-off through the kernel width. A wide kernel ($\gamma\le0.03$) gives
+test AUC 0.55. As $\gamma$ grows, each support vector influences only its immediate neighbourhood, training AUC
+reaches 1.0 and test AUC falls to 0.50.
+\item For \textbf{random forests and boosting} the test curve is \emph{flat} at 0.547--0.554, whether leaves hold
+one observation (train AUC 1.0) or a thousand, and over 25 to 1{,}000 boosting rounds at depth 2 or 6. Averaging
+many trees (bagging) or shrinking each tree's contribution (boosting with a small learning rate) cancels most of
+the variance of the individual trees. Capacity is neither the problem nor the solution. A one-layer
+\textbf{MLP} behaves the same way: from 2 to 256 hidden units, training AUC climbs from 0.65 to 0.92 while test
+AUC stays at 0.54--0.55, because early stopping and weight decay cap the effective capacity.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_complexity.pdf}
+\caption{Complexity curves: mean AUC over 8 development quarters on the inner-training block (grey), the
+validation block (orange) and the test block (blue) as one hyperparameter varies. Axes for kNN's $k$ and the forest's
+minimum leaf size are reversed so that complexity increases to the right.}\label{fig:complexity}
+\end{figure}
+
+If capacity barely matters, why do the tuned ensembles in Table~\ref{tab:main} trail these fixed settings (tuned
+XGBoost block AUC 0.515 vs.\ about 0.55 here, on the same quarters)? The answer is in
+Figure~\ref{fig:overfit}(b). The validation block holds about 1{,}740 overlapping hours, roughly 72 independent
+days, so its AUC has a standard error of about 0.03. Thirty Optuna trials pick the setting whose validation score
+was luckiest. The selected validation AUC (0.57--0.59 for boosting) then overstates test AUC by 0.05--0.07, and the
+chosen setting is close to random. Sometimes it is degenerate: in some quarters the lasso and the forest picked
+settings so regularised that they predicted a constant (block AUC exactly 0.5). This is \emph{overfitting of the
+model-selection step} \cite{cawley}, and it is a property of the data, not of the optimiser.
+
+\subsection{Does tuning help? Defaults, more validation data, and the loss}\label{sec:tuning}
+Table~\ref{tab:tuning} compares three ways of setting hyperparameters on the same 16 development quarters: library
+defaults, the main protocol (30 TPE trials on one validation block) and a more careful search that averages
+validation log loss over three successive purged blocks (``3-block CV'', 20 trials).
+
+\begin{table}[!htbp]
+\centering
+\caption{Does tuning help? Mean quarterly test AUC (development; pooled AUC in parentheses) and the mean validation
+AUC of the selected setting (for 3-block CV, on the most recent block). Defaults: scikit-learn / library defaults (XGBoost 100 rounds, CatBoost 1{,}000;
+MLP epochs still early-stopped).}\label{tab:tuning}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l ccc cc@{}}
+\toprule
+& \multicolumn{3}{c}{Test AUC: quarterly mean (pooled)} & \multicolumn{2}{c}{Validation AUC of chosen setting}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Model & Default & Tuned (1 block) & Tuned (3-block CV) & 1 block & 3-block CV\\
+\midrule
+\input{tables/tuning}
+\end{tabular}
+\end{table}
+
+Three patterns emerge. (i) \emph{Tuning pays for penalised linear models.} The default ridge ($C=1$) is
+effectively unpenalised; searching for a strong penalty raises quarterly AUC from 0.520 to 0.542 (lasso: 0.521 to
+0.535). This is the one knob whose validation curve has a clear, monotone shape (Figure~\ref{fig:complexity}).
+(ii) \emph{For trees, boosting and MLPs, defaults are as good or better.} Default XGBoost reaches 0.530 against
+0.515 tuned, the default 3-layer MLP 0.548 against 0.524, and default random forests and CatBoost tie their tuned
+versions even with training AUCs of 1.0. The complexity curves explain this: the test surface is flat, so search can
+only add selection noise. (iii) \emph{More validation data reduces optimism and helps a little.} Averaging over three
+blocks pulls XGBoost's selected validation AUC down from 0.589 to 0.548, close to its realised test AUC, and raises its
+test AUC to 0.530 (0.522 out of sample, from 0.513). It does little for models whose selection was already stable.
+The general lesson is to tune what has a clear validation signal (penalty strength) and to fix the rest at robust
+values, rather than searching a high-dimensional space on a short, noisy validation block.
+
+\subsection{Is it too little data, or the wrong features?}\label{sec:data_more}
+\emph{More history.} Figure~\ref{fig:learning} varies the rolling training window from 3 months to 4 years for
+six models (test quarters 2021Q3--2022Q4, so the 4-year window starts in 2017). Three months is clearly too little:
+every model is near chance. Beyond 6--12 months the curves are flat within noise (pooled AUC 0.51--0.54 for all models except the MLP). The
+in-sample AUC falls steadily as the window grows (CatBoost from 0.84 to 0.67, ridge from 0.65 to 0.55), so more data
+does what it should and shrinks the variance. But there is no additional signal for the lower variance to reveal,
+and older data come from a different market. The one exception is the one-layer MLP, the most data-hungry model,
+which is the only one still improving at four years (0.502 to 0.536 pooled). That is consistent with neural nets
+being the family that would gain most from a larger sample, for example many assets at once.
+
+\emph{More or fewer features.} The 25-feature set does not beat the original nine. On the same development quarters,
+quarterly AUC with F9 vs.\ FX is 0.551 vs.\ 0.542 for ridge, 0.549 vs.\ 0.529 for the random forest, 0.542 vs.\ 0.515
+for XGBoost and 0.543 vs.\ 0.525 for CatBoost. Extra weakly informative columns mainly give trees more ways to split
+on noise. Replacing the non-stationary raw price by its distance to the 30-day mean (F9S) changes little at a
+one-year window, because the price level varies less within a year than across years. It is still the right
+choice for any model that must extrapolate to unseen price levels. Taken together, the binding constraint is
+signal, not sample size or feature count.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.6\textwidth]{figures/fig_learning.pdf}
+\caption{Learning curves: pooled test AUC (2021Q3--2022Q4) against the length of the rolling training window. Each
+point re-tunes the model on its own window.}\label{fig:learning}
+\end{figure}
+
+\subsection{Loss functions and SVM kernels}\label{sec:loss}
+Figure~\ref{fig:losses} varies one design choice at a time (inner-train fits, all 16 development quarters,
+mean quarterly AUC with a 95\% interval across quarters). We use the quarterly AUC here because it isolates ranking
+skill from the level problem of Section~\ref{sec:main}.
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Surrogate losses barely matter for a linear model.} Log loss (0.545), hinge (0.541), perceptron
+(0.538), squared hinge (0.533) and modified Huber (0.529) differ by less than one standard error. All are convex
+surrogates of the 0--1 loss and lead to nearly the same hyperplane when the classes overlap this much. Log loss is
+the natural default because it also yields probabilities.
+\item \textbf{Classify, don't regress.} Fitting the 24h \emph{return} by least squares and trading its sign is
+clearly worse: ridge regression gives 0.508, an MLP with MSE 0.504 and XGBoost with squared or pseudo-Huber error
+0.50. BTC returns are fat-tailed, so a handful of crash and squeeze days dominate a squared loss. The binary label
+caps every observation's influence.
+\item \textbf{Exotic classification losses do not help.} Focal loss \cite{focal}, built to focus on hard examples
+in imbalanced vision data, and hinge loss both trail log loss for the MLP (0.524--0.525 vs.\ 0.538). With a
+balanced target and no ``easy'' examples, re-weighting toward hard cases only up-weights noise.
+\item \textbf{Re-weighting and label filters.} Class-balanced weights leave quarterly ranking unchanged (0.538 vs.\
+0.542) but raise pooled AUC from 0.507 to 0.529, because they remove the stale base rate from the intercept. Our
+earlier paper's choice of fitting only on moves larger than 1\% throws away a third of the training hours and lowers AUC (0.529).
+\item \textbf{Kernels.} Linear (0.528) and RBF (0.527) SVMs tie; polynomial kernels of degree 2 and 3 are worse
+(0.513, 0.521) and the sigmoid kernel, which is not positive definite, is at chance (0.505). The decisive diagnostic
+is the number of support vectors: 82--89\% of the $\approx$6{,}900 training hours end up on or inside the margin.
+When nearly every point is a support vector, the data have no margin to find, and a more flexible kernel only
+bends the boundary around noise.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_losses.pdf}
+\caption{Losses, objectives, sample weights and kernels: mean quarterly test AUC over the 16 development quarters,
+with 95\% intervals across quarters.}\label{fig:losses}
+\end{figure}
+
+\subsection{CatBoost and categorical inputs}\label{sec:catboost}
+Our earlier draft could not say why it used CatBoost, so we test the reason it exists. CatBoost's distinctive
+feature is how it encodes categorical inputs. Each level is replaced by an \emph{ordered} target statistic, the
+smoothed up-rate among earlier rows with the same level, which avoids the target leakage of naive mean encoding. This
+matters for high-cardinality categories (zip codes, merchant or borrower IDs in credit scoring) that one-hot encoding
+would blow up into thousands of sparse columns. Our only categorical inputs are hour of day and weekday. Feeding them
+to CatBoost natively (mean quarterly AUC 0.525), one-hot encoded (0.537) or not at all (0.526) makes no difference
+beyond noise. Dropping the calendar also leaves ridge (0.542 vs.\ 0.540), the forest (0.529 vs.\ 0.528) and XGBoost
+(0.515 vs.\ 0.519) unchanged. It \emph{helps} the MLP (0.515 to 0.534), for which the 31 dummy columns are pure extra
+variance. Bitcoin trades around the clock and its 24h-ahead direction has no usable intraday seasonality. Here
+CatBoost is simply a well-regularised boosting library (symmetric trees, ordered boosting), and it performs like the
+other boosted models.
+
+\subsection{Change-point features and meta-labeling}\label{sec:cp}
+The earlier version of this project proposed a two-stage design (Appendix~\ref{app:cp}). A neural network trained
+only on simulated series scores the chance that the last 32 hours contain a structural break, and four descriptors
+summarise the segment since the last alarm. These five features can enter the direction model, or a meta-labeling
+gate \cite{deprado} that learns when to trust the primary forecast. We test both placements on the new data, with the
+same detector weights.
+
+\emph{As inputs.} Adding the five change-point columns to the nine original features (F9) or to FX changes pooled
+development AUC by between $-0.010$ and $+0.005$ across ridge, random forest, XGBoost, CatBoost and the MLP. Every
+paired 95\% interval contains zero, and the mean quarterly AUC falls in six of the ten comparisons.
+Out of sample the differences are again within $\pm0.01$ and every interval contains zero (ridge $-0.001$,
+XGBoost $0.000$, CatBoost $+0.005$, random forest $+0.008$, MLP $+0.010$).
+
+\emph{As a gate.} For each primary model we train a random-forest gate on that model's \emph{out-of-sample}
+predictions from earlier quarters (expanding window), to predict whether its sign is correct. Its inputs are the
+probability, its distance from 0.5 and three volatility and trend descriptors, with or without the five change-point
+columns. As a placebo we also add five columns of Gaussian noise. Figure~\ref{fig:meta} sorts each quarter's forecasts
+by the gate's trust score. A gate can lift accuracy a little at low coverage: the 10\% most-trusted development
+forecasts are 54.3\% correct against 51.4\% for all of them. But the change-point gate is never better than the
+noise gate by more than 0.2 points, and in the final period it is the worst of the three at every coverage below 100\% (gate AUC for correctness
+\gateCP{} vs.\ \gateNoise{} for noise and \gateBase{} for the baseline gate). Selective prediction shows the same
+pattern as before: a slightly better retained subset is easy to find in development and does not survive.
+
+Why does a detector with a synthetic test AUC of 0.61 add nothing? It answers a different question. A break in mean,
+variance or autocorrelation within the last 32 hours says nothing about the \emph{sign} of the next 24, and it does
+not tell us whether a particular forecast is right. On real BTC returns the score is also not a cleaner
+volatility measure (rank correlation 0.15 with 24h realised volatility). It behaves like an additional noisy
+summary of the last 32 hours.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_meta.pdf}
+\caption{Meta-labeling gate: directional accuracy of the most-trusted forecasts as coverage falls, pooled over five
+primary models (ridge, random forest, XGBoost, CatBoost, MLP). Adding the change-point features (orange) is no
+better than adding five columns of random noise (grey, dashed).}\label{fig:meta}
+\end{figure}
+
+\subsection{Robustness: the original protocol}\label{sec:robust}
+Our earlier experiments used a different design: KuCoin bars, four sliding outer folds of roughly a year of
+training each (with about 50\% overlap between neighbouring windows) and 2{,}318 test hours each, the nine F9
+features, and primary models fitted only on moves larger than $\pm1\%$. We re-ran the whole zoo under exactly
+those folds and that filter (9{,}272 test hours). The conclusions do not change, but the noise is larger, as expected
+with four test quarters instead of 32. Pooled AUCs span 0.475 (random forest) to 0.577 (linear SVM), and the
+ordering shuffles relative to Table~\ref{tab:main}. Balanced accuracies for the three tree ensembles of the earlier
+draft are 48.2\% (RF), 51.8\% (XGBoost) and 47.4\% (CatBoost), against 51.0\%, 51.1\% and 52.6\% reported there for
+the same baseline arm, all within noise of 50\%. Adding the change-point features moves AUC by $-0.020$ to $+0.002$
+for the five models we tested. Four folds are too few to rank 20 models. That is why the main analysis uses 16
+quarterly blocks per period and reports intervals.
+
+\subsection{Extensions: more history, faster retraining, new information, other horizons}\label{sec:ext}
+Four further questions, each answered on identical test hours with paired bootstrap intervals
+(Figure~\ref{fig:extensions}).
+
+\emph{All the history.} Replacing the one-year rolling window with an expanding window that keeps every bar since
+August 2017 (up to nine years) raises pooled 2023--26 AUC by 0.02--0.03 for all four models tried: ridge 0.509 to
+0.533, extra trees 0.517 to 0.537, XGBoost 0.504 to 0.525 and the MLP 0.502 to 0.530. The interval excludes zero for
+three of them. The mean \emph{quarterly} AUC barely moves (ridge 0.532 to 0.534), so the gain is the level problem of
+Section~\ref{sec:main} being fixed rather than better ranking. A long window anchors the intercept at the long-run
+share of up-days instead of last year's trend, which the market then reverses. This is the most useful practical
+change we found, and it is consistent with Figure~\ref{fig:learning}, where pooled AUC did not deteriorate with
+longer windows.
+
+\emph{Retraining more often.} Re-tuning and refitting every month (47 refits instead of 16) changes pooled AUC by
+$-0.004$ to $+0.008$, with every interval containing zero. Staleness within a quarter is not the problem.
+
+\emph{New information.} We added the perpetual-futures funding rate (last print, 3-day mean and 30-day $z$-score),
+ETH's 1h and 24h returns and the 24h change in ETH/BTC, available from 2020. We tested them on 2021--26 (24 test
+quarters). From 2023 we also added futures open-interest changes and the long/short and taker-volume ratios. These
+are the inputs most often argued to carry crowding or lead--lag information. None of the ten model--period
+comparisons improves significantly. The changes range from $-0.014$ (CatBoost, significant) to $+0.013$ (MLP, interval
+touching zero), and quarterly AUC moves in both directions. On their own, ETH's 24h return and the ETH/BTC change are
+mildly contrarian (rank correlation with the label $-0.07$ and $-0.06$), but this adds nothing to BTC's own 24h
+reversal already in FX.
+
+\emph{Other horizons.} Re-labelling the target from 1 hour to 1 week with the same features
+(Figure~\ref{fig:extensions}a) shows where the signal lives. At 1 hour, ridge and extra trees reach pooled AUC
+0.546--0.561 in development and 0.542--0.547 out of sample, with intervals of about $\pm0.005$ and AUC above 0.5 in
+all 16 quarters of both periods. At 4 hours AUC is 0.533--0.551. At 24 hours it is the 0.51--0.52 of
+Table~\ref{tab:main}. At 3 days and 1 week it is indistinguishable from 0.5. The 1-hour ridge model is a short-term
+reversal rule: its largest weights are negative on the 24h $z$-score, RSI and the last hour's return. Such
+reversals are partly bid--ask bounce and order-flow noise, and a 1-hour edge of this size may not survive trading
+costs. It does show that the learners are not broken. They find structure where structure exists, and the 24-hour
+target simply has very little.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_extensions.pdf}
+\caption{(a) Pooled test AUC when the same features predict the sign of the return over 1 hour to 1 week (shaded:
+95\% interval). (b) Paired change in pooled test AUC against the main protocol on the same test hours: expanding
+training window, monthly retraining, and additional funding-rate, ETH and open-interest features.}\label{fig:extensions}
+\end{figure}

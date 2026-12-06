@@ -1,0 +1,31 @@
+% Model-understanding table (rendered full width, small type)
+\begin{table}[p]
+\centering
+\caption{How each model learns, what we tuned, and when it should (not) be used. ``Here'' summarises what our
+diagnostics show on hourly BTC direction. Loss = the quantity minimised during fitting; greedy tree learners minimise
+an impurity criterion split by split and have no global loss.}
+\label{tab:understanding}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Model & How it learns (loss) & Tuned knobs & Strengths / use when & Weaknesses / avoid when & Here \\
+\midrule
+Logistic regression (no penalty) & Linear log-odds; minimises log loss (convex, unique optimum) & -- & Interpretable coefficients, calibrated probabilities, fast; a must-have baseline & Unstable with collinear inputs (our trend features are highly correlated); no interactions & Pooled AUC 0.512\,/\,0.519; within quarters clearly behind ridge (0.520 vs.\ 0.542) \\
+Ridge / lasso / elastic net & Log loss $+\lambda\lVert\beta\rVert_2^2$ / $\lambda\lVert\beta\rVert_1$ / mixture & $C=1/\lambda$, L1 ratio & Shrinkage trades a little bias for much less variance; lasso selects features; best when signal is weak and $p$ is moderate & Linear boundary only; lasso picks arbitrarily among correlated features & Most reliable family: ridge beats chance in 28 of 32 quarters; tuning $\lambda$ is the one search that pays \\
+LDA / QDA & Generative: Gaussian class densities, shared (LDA) or separate (QDA) covariance; Bayes rule & Shrinkage / covariance regularisation & Very low variance (LDA); QDA captures volatility-dependent (quadratic) boundaries & Assumes Gaussian features; QDA singular with dummies or many features; poor calibration & QDA 2nd in development (0.530), 0.513 after; log loss 0.77--0.78 (overconfident) \\
+Na\"ive Bayes & Generative, conditionally independent features & -- & Trivial to fit, tiny data needs & Independence badly violated by overlapping-window features $\Rightarrow$ extreme probabilities & Worst log loss of all models ($\approx$1.0) \\
+$k$-nearest neighbours & Instance-based vote of the $k$ closest training hours (no loss) & $k$, weighting & No functional-form assumption; local regimes & Curse of dimensionality; needs scaled inputs; slow to predict; small $k$ memorises & Test AUC rises with $k$ up to thousands; then a smooth regime average, as good as ridge \\
+$k$-means regimes & Unsupervised clustering (within-cluster SSE), then $P(\text{up}\mid\text{cluster})$ & number of clusters & Turns states into a categorical regime label & Clusters ignore the target; unstable across windows & Near chance (0.505\,/\,0.512): clusters of feature space do not differ in direction \\
+Linear / kernel SVM & Hinge loss $+$ margin penalty; kernel (RBF, polynomial) gives a non-linear boundary & $C$, kernel, $\gamma$ & Robust to outliers in feature space (only support vectors matter); flexible boundary with RBF & No probabilities (needs Platt scaling); $O(n^2)$ training; sensitive to $\gamma$ & RBF best in development (0.539), 0.503 after; 82--89\% of points are support vectors \\
+Decision tree & Greedy recursive splits minimising Gini impurity (no global loss) & depth, min leaf & Interactions and thresholds for free; readable & Very high variance: a slightly different sample gives a different tree & Peaks at depth 5 (0.54); deeper trees memorise (train AUC 1, test 0.51) \\
+Random forest / extra trees & Average of de-correlated deep trees (bootstrap + feature subsampling; extra trees also random split points) & depth, min leaf, features per split & Averaging removes much of the tree variance; little tuning needed; robust default for tabular data & Still memorises with small leaves; averages extrapolate poorly to new price levels & Test AUC flat in leaf size; extra trees among the most stable (28 of 32 quarters) \\
+Gradient boosting (XGBoost, LightGBM) & Additive trees fitted to the gradient of the log loss; shrinkage, subsampling, $L_1/L_2$ on leaves & learning rate, depth / leaves, rounds (early stopping), subsampling, $\lambda$ & State of the art on structured data with real signal and interactions & Low bias by design, so it chases noise when signal-to-noise is tiny; many interacting knobs & Largest train--test gap (0.77--0.80 vs.\ 0.51--0.52); library defaults beat tuned \\
+CatBoost & Boosting with ordered target statistics for categorical features and symmetric (oblivious) trees & as above $+$ depth, $L_2$, random strength & Built for many high-cardinality categoricals (customer ID, zip code); ordered boosting reduces target leakage & Our only categoricals are hour (24 levels) and weekday (7): one-hot handles these equally well & Like other boosting; native categoricals no better than one-hot (0.525 vs.\ 0.537) \\
+MLP (1, 3, 5 layers) & Stacked affine maps $+$ ReLU; log loss by back-propagation (non-convex) & width, dropout, weight decay, learning rate, epochs (early stopping) & Universal approximator; scales to large data & Needs much more data than we have; many local optima; sensitive to tuning and seed & Width irrelevant under early stopping; the only model still gaining from 4 years of data \\
+GRU (48h sequence) & Recurrent net reading raw hourly sequences & width, dropout, decay, lr & Learns its own features from sequences & Data hungry; slow; easy to overfit & 0.519\,/\,0.507: no gain over hand-made features \\
+AR($p$), Kalman trend & Gaussian likelihood of linear time-series models (Box--Jenkins; state-space filter) & order $p$ (AIC); noise variances (MLE) & Principled, few parameters, uncertainty included & Linear, Gaussian, one variable; hourly returns are close to white noise & AR at chance; Kalman trend is contrarian within quarters (AUC 0.44--0.45) \\
+\bottomrule
+\end{tabularx}
+\end{table}

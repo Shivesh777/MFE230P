@@ -1,0 +1,50 @@
+\section{Discussion: what the comparison teaches}\label{sec:discussion}
+\paragraph{Choosing a model when the signal is weak.} The textbook ranking of learners assumes there is structure to
+learn, so that a flexible model's lower bias pays for its higher variance. Hourly BTC direction is close to the
+opposite case. Every diagnostic points the same way: in-sample fit is unrelated to test skill
+(Figure~\ref{fig:overfit}a), test AUC is flat in complexity once trees are averaged (Figure~\ref{fig:complexity}),
+almost every training point becomes a support vector, and changing the loss or kernel moves results by less than
+their sampling error. In this regime the useful properties are the ones that \emph{limit} variance: heavy shrinkage
+(ridge or lasso), averaging (extra trees, ensembles), large neighbourhoods (kNN with $k$ in the thousands) and
+priors that keep the model near a sensible default instead of searching wide hyperparameter spaces on 72 days of
+validation data. Boosting, deep MLPs, the GRU and RBF SVMs are the right tools when signal-to-noise is high, the
+sample is large relative to the number of interactions, and validation is reliable. None of these holds here.
+
+\paragraph{Where the remaining error comes from.} Hour-level ranking within a quarter is modestly but consistently
+above chance (block AUC 0.52--0.54; positive in 26--28 of 32 quarters for ridge, extra trees and kNN). Most of what is
+lost when quarters are pooled is the \emph{level}: the share of up-days moves between 42\% and 66\% and is not
+forecastable from trailing features. Models fitted with log loss carry the training year's base rate into the test
+quarter. That is a momentum bet on the base rate, and it is wrong whenever the market turns (the class-balanced logit
+and the Platt-calibrated variants partially fix it). For a trader, the practical lesson is that whatever skill these
+features have is cross-sectional in time, as in ``this hour versus other hours this quarter'', and does not
+forecast the trend. The cheapest fix is to stop the intercept from chasing the recent trend: an expanding window
+(Section~\ref{sec:ext}) or class-balanced fitting both raise pooled AUC.
+
+\paragraph{Why not CatBoost, deep nets or change points?} CatBoost earns its keep when there are many
+high-cardinality categorical inputs (borrower zip codes, merchant IDs), where its ordered target statistics avoid
+the leakage of naive target encoding. With 24 hours and 7 weekdays as the only categories, one-hot encoding is
+just as good, and CatBoost behaves like any other boosted ensemble. Neural networks need far more data than a
+365-day window of 8{,}700 heavily overlapping hourly labels; lengthening the window does not change that
+(Section~\ref{sec:data_more}). The change-point detector was trained to recognise simulated breaks. A break in
+volatility or autocorrelation does not tell us the sign of the next day's return, nor whether a given forecast is
+right, so it adds nothing to either stage.
+
+\paragraph{Limitations.} We study one asset. Funding-rate, ETH and open-interest data did not help, but
+order-book, on-chain or macro data might carry signal these features lack, and the 1-hour signal is untested for
+profitability after costs. Hyperparameter budgets are moderate (30 trials).
+Larger budgets would make the selection-noise problem worse, not better, unless the validation design changes. We
+evaluate statistical skill, not trading profit after costs. Finally, 24 models were compared, so even the final-period
+intervals should be read with a multiple-comparison discount.
+
+\section{Conclusion}\label{sec:conclusion}
+Under a common, purged walk-forward protocol, \nModels{} tuned learners and six baselines all forecast Bitcoin's
+next-day direction at close to chance level, both in 2019--2022 and in the untouched 2023--2026 period. The
+comparison is still informative about the models. Low-variance learners (shrunken linear models, extra trees, large-$k$
+neighbours, simple ensembles) are the most reliable. High-capacity learners overfit the training data and, through
+tuning on noisy validation blocks, the model-selection step too. Neither the choice of loss, the kernel, the treatment
+of categorical inputs, more frequent retraining, funding-rate, ETH or open-interest data, nor change-point
+features change the conclusion. An expanding window helps modestly, and shorter horizons are clearly more
+predictable. The honest summary
+for a practitioner: start with a regularised linear model, average where you can, use all the history you have,
+distrust validation-selected winners, and evaluate on a period you have never looked at. If there is an edge in
+these features, it sits at horizons of hours, not days.

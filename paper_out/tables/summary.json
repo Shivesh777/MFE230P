@@ -1,0 +1,57 @@
+{
+ "fold_corr_mean": NaN,
+ "cx_XGBoost depth 6": {
+  "best_val": 650.0,
+  "best_test": 800.0,
+  "test_at_best_val": 0.5518951578165601,
+  "max_train": 1.0
+ },
+ "cx_Decision tree": {
+  "best_val": 3.0,
+  "best_test": 5.0,
+  "test_at_best_val": 0.5292947248454545,
+  "max_train": 1.0
+ },
+ "cx_RBF SVM": {
+  "best_val": 0.03,
+  "best_test": 0.001,
+  "test_at_best_val": 0.546364331449346,
+  "max_train": 1.0
+ },
+ "cx_kNN": {
+  "best_val": 4000.0,
+  "best_test": 4000.0,
+  "test_at_best_val": 0.551255480898067,
+  "max_train": 1.0
+ },
+ "cx_MLP 3x": {
+  "best_val": 128.0,
+  "best_test": 32.0,
+  "test_at_best_val": 0.5388134442315116,
+  "max_train": 1.0
+ },
+ "cx_Random forest": {
+  "best_val": 10.0,
+  "best_test": 1000.0,
+  "test_at_best_val": 0.5506143885618257,
+  "max_train": 1.0
+ },
+ "cx_Logit L2 (ridge)": {
+  "best_val": 1e-05,
+  "best_test": 0.0001,
+  "test_at_best_val": 0.5520538355480504,
+  "max_train": 0.6206028627023721
+ },
+ "cx_MLP 1x": {
+  "best_val": 128.0,
+  "best_test": 16.0,
+  "test_at_best_val": 0.5452552021738248,
+  "max_train": 0.921154517659809
+ },
+ "cx_XGBoost depth 2": {
+  "best_val": 200.0,
+  "best_test": 800.0,
+  "test_at_best_val": 0.5420574871262159,
+  "max_train": 0.9365577371580752
+ }
+}
