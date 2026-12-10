@@ -1,0 +1,744 @@
+\begin{thebibliography}{107}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adams and MacKay(2007)]{adams2007bayesian}
+Ryan~Prescott Adams and David J.~C. MacKay.
+\newblock {B}ayesian online changepoint detection.
+\newblock arXiv preprint arXiv:0710.3742, 2007.
+
+\bibitem[Ahnert and Kakhbod(2016)]{ahnert2016informationssrn}
+Toni Ahnert and Ali Kakhbod.
+\newblock Information choice and amplification of financial crises.
+\newblock SSRN Working Paper No.~2791679, 2016.
+
+\bibitem[Ahnert and Kakhbod(2017)]{ahnert2017information}
+Toni Ahnert and Ali Kakhbod.
+\newblock Information choice and amplification of financial crises.
+\newblock \emph{Review of Financial Studies}, 30\penalty0 (6):\penalty0
+  2130--2178, 2017.
+\newblock \doi{10.1093/rfs/hhw098}.
+
+\bibitem[Akiba et~al.(2019)Akiba, Sano, Yanase, Ohta, and
+  Koyama]{akiba2019optuna}
+Takuya Akiba, Shotaro Sano, Toshihiko Yanase, Takeru Ohta, and Masanori Koyama.
+\newblock {Optuna}: A next-generation hyperparameter optimization framework.
+\newblock In \emph{Proceedings of the 25th {ACM} {SIGKDD} International
+  Conference on Knowledge Discovery and Data Mining}, pages 2623--2631, 2019.
+\newblock \doi{10.1145/3292500.3330701}.
+
+\bibitem[Ang and Timmermann(2012)]{ang2012regime}
+Andrew Ang and Allan Timmermann.
+\newblock Regime changes and financial markets.
+\newblock \emph{Annual Review of Financial Economics}, 4\penalty0 (1):\penalty0
+  313--337, 2012.
+\newblock \doi{10.1146/annurev-financial-110311-101808}.
+
+\bibitem[Avramov et~al.(2023)Avramov, Cheng, and Metzker]{avramov2023machine}
+Doron Avramov, Si~Cheng, and Lior Metzker.
+\newblock Machine learning vs. economic restrictions: Evidence from stock
+  return predictability.
+\newblock \emph{Management Science}, 69\penalty0 (5):\penalty0 2587--2619,
+  2023.
+\newblock \doi{10.1287/mnsc.2022.4449}.
+
+\bibitem[Back et~al.(2022)Back, {\c{C}}elebi, Kakhbod, and
+  Reppen]{back2022segmented}
+Kerry Back, O{\u{g}}uzhan {\c{C}}elebi, Ali Kakhbod, and A.~Max Reppen.
+\newblock Segmented trading markets.
+\newblock SSRN Working Paper No.~4119978, 2022.
+
+\bibitem[Bailey et~al.(2017)Bailey, Borwein, de~Prado, and
+  Zhu]{bailey2017probability}
+David~H. Bailey, Jonathan Borwein, Marcos~L{\'o}pez de~Prado, and Qiji~Jim Zhu.
+\newblock The probability of backtest overfitting.
+\newblock \emph{Journal of Computational Finance}, 2017.
+\newblock \doi{10.21314/JCF.2016.322}.
+
+\bibitem[Bali et~al.(2023)Bali, Kelly, M{\"o}rke, and Rahman]{bali2023mfd}
+Turan~G. Bali, Bryan Kelly, Mathis M{\"o}rke, and Jamil Rahman.
+\newblock Machine forecast disagreement.
+\newblock NBER Working Paper 31583, National Bureau of Economic Research, 2023.
+
+\bibitem[Bell et~al.(2024{\natexlab{a}})Bell, Kakhbod, Lettau, and
+  Nazemi]{bell2024glassboxnber}
+Sebastian Bell, Ali Kakhbod, Martin Lettau, and Abdolreza Nazemi.
+\newblock Glass box machine learning and corporate bond returns.
+\newblock NBER Working Paper 33320, National Bureau of Economic Research,
+  2024{\natexlab{a}}.
+
+\bibitem[Bell et~al.(2024{\natexlab{b}})Bell, Kakhbod, Lettau, and
+  Nazemi]{bell2024glassboxssrn}
+Sebastian Bell, Ali Kakhbod, Martin Lettau, and Abdolreza Nazemi.
+\newblock Glass box machine learning and corporate bond returns.
+\newblock SSRN Working Paper No.~5047456, 2024{\natexlab{b}}.
+
+\bibitem[Bell et~al.(2026{\natexlab{a}})Bell, Kakhbod, Lettau, and
+  Nazemi]{bell2026alphaglass}
+Sebastian Bell, Ali Kakhbod, Martin Lettau, and Abdolreza Nazemi.
+\newblock {AlphaGlass}: Interpretable characteristic-based portfolio choice.
+\newblock NBER Working Paper 35186, National Bureau of Economic Research,
+  2026{\natexlab{a}}.
+
+\bibitem[Bell et~al.(2026{\natexlab{b}})Bell, Kakhbod, Lettau, and
+  Nazemi]{bell2026alphaglassssrn}
+Sebastian Bell, Ali Kakhbod, Martin Lettau, and Abdolreza Nazemi.
+\newblock {AlphaGlass}: Interpretable characteristic-based portfolio choice.
+\newblock SSRN Working Paper No.~6746239, 2026{\natexlab{b}}.
+
+\bibitem[Bell et~al.(2026{\natexlab{c}})Bell, Kakhbod, Lettau, and
+  Nazemi]{bell2026glassbox}
+Sebastian Bell, Ali Kakhbod, Martin Lettau, and Abdolreza Nazemi.
+\newblock Glass box machine learning and corporate bond returns.
+\newblock \emph{Journal of Financial Economics}, 181:\penalty0 104294,
+  2026{\natexlab{c}}.
+\newblock \doi{10.1016/j.jfineco.2026.104294}.
+
+\bibitem[Bell et~al.(2026{\natexlab{d}})Bell, Kakhbod, Nazemi, Stanton, and
+  Wallace]{bell2025fairness}
+Sebastian Bell, Ali Kakhbod, Abdolreza Nazemi, Richard~H. Stanton, and Nancy~E.
+  Wallace.
+\newblock Fairness by design: Machine learning and interpretable mortgage
+  lending.
+\newblock SSRN Working Paper No.~6221578, 2026{\natexlab{d}}.
+
+\bibitem[Bergstra and Bengio(2012)]{bergstra2012random}
+James Bergstra and Yoshua Bengio.
+\newblock Random search for hyper-parameter optimization.
+\newblock \emph{Journal of Machine Learning Research}, 13:\penalty0 281--305,
+  2012.
+\newblock URL \url{https://www.jmlr.org/papers/v13/bergstra12a.html}.
+
+\bibitem[Bergstra et~al.(2011)Bergstra, Bardenet, Bengio, and
+  K{\'e}gl]{bergstra2011algorithms}
+James Bergstra, R{\'e}mi Bardenet, Yoshua Bengio, and Bal{\'a}zs K{\'e}gl.
+\newblock Algorithms for hyper-parameter optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems 24}, pages
+  2546--2554, 2011.
+
+\bibitem[Biais et~al.(2023)Biais, Bisi{\`e}re, Bouvard, Casamatta, and
+  Menkveld]{biais2023equilibrium}
+Bruno Biais, Christophe Bisi{\`e}re, Matthieu Bouvard, Catherine Casamatta, and
+  Albert~J. Menkveld.
+\newblock Equilibrium {Bitcoin} pricing.
+\newblock \emph{Journal of Finance}, 78\penalty0 (2):\penalty0 967--1014, 2023.
+\newblock \doi{10.1111/jofi.13206}.
+
+\bibitem[Bosshardt et~al.(2023{\natexlab{a}})Bosshardt, Maggio, Kakhbod, and
+  Kermani]{bosshardt2023creditnber}
+Joshua Bosshardt, Marco~Di Maggio, Ali Kakhbod, and Amir Kermani.
+\newblock The credit supply channel of monetary policy tightening and its
+  distributional impacts.
+\newblock NBER Working Paper 31464, National Bureau of Economic Research,
+  2023{\natexlab{a}}.
+
+\bibitem[Bosshardt et~al.(2023{\natexlab{b}})Bosshardt, Maggio, Kakhbod, and
+  Kermani]{bosshardt2023creditssrn}
+Joshua Bosshardt, Marco~Di Maggio, Ali Kakhbod, and Amir Kermani.
+\newblock The credit supply channel of monetary policy tightening and its
+  distributional impacts.
+\newblock SSRN Working Paper No.~4512498, 2023{\natexlab{b}}.
+
+\bibitem[Bosshardt et~al.(2024)Bosshardt, Maggio, Kakhbod, and
+  Kermani]{bosshardt2024credit}
+Joshua Bosshardt, Marco~Di Maggio, Ali Kakhbod, and Amir Kermani.
+\newblock The credit supply channel of monetary policy tightening and its
+  distributional impacts.
+\newblock \emph{Journal of Financial Economics}, 160:\penalty0 103914, 2024.
+\newblock \doi{10.1016/j.jfineco.2024.103914}.
+
+\bibitem[Breiman(2001)]{breiman2001random}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32, 2001.
+\newblock \doi{10.1023/A:1010933404324}.
+
+\bibitem[Bybee et~al.(2023)Bybee, Kelly, and Su]{bybee2023narrative}
+Leland Bybee, Bryan Kelly, and Yinan Su.
+\newblock Narrative asset pricing: Interpretable systematic risk factors from
+  news text.
+\newblock \emph{Review of Financial Studies}, 36\penalty0 (12):\penalty0
+  4759--4787, 2023.
+\newblock \doi{10.1093/rfs/hhad042}.
+
+\bibitem[Cawley and Talbot(2010)]{cawley2010overfitting}
+Gavin~C. Cawley and Nicola L.~C. Talbot.
+\newblock On over-fitting in model selection and subsequent selection bias in
+  performance evaluation.
+\newblock \emph{Journal of Machine Learning Research}, 11:\penalty0 2079--2107,
+  2010.
+\newblock URL \url{https://www.jmlr.org/papers/v11/cawley10a.html}.
+
+\bibitem[Chen et~al.(2023)Chen, Kakhbod, Kazemi, and Xing]{chen2023process}
+Hui Chen, Ali Kakhbod, Maziar Kazemi, and Hao Xing.
+\newblock Process intangibles and agency conflicts.
+\newblock SSRN Working Paper No.~4351116, 2023.
+
+\bibitem[Chen et~al.(2024)Chen, Pelger, and Zhu]{chen2024deep}
+Luyang Chen, Markus Pelger, and Jason Zhu.
+\newblock Deep learning in asset pricing.
+\newblock \emph{Management Science}, 70\penalty0 (2):\penalty0 714--750, 2024.
+\newblock \doi{10.1287/mnsc.2023.4695}.
+
+\bibitem[Chen and Guestrin(2016)]{chen2016xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock In \emph{Proceedings of the 22nd {ACM} {SIGKDD} International
+  Conference on Knowledge Discovery and Data Mining}, pages 785--794, 2016.
+\newblock \doi{10.1145/2939672.2939785}.
+
+\bibitem[Cho et~al.(2014)Cho, van Merri{\"e}nboer, G{\"u}l{\c{c}}ehre,
+  Bahdanau, Bougares, Schwenk, and Bengio]{cho2014learning}
+Kyunghyun Cho, Bart van Merri{\"e}nboer, {\c{C}}a{\u{g}}lar G{\"u}l{\c{c}}ehre,
+  Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, and Yoshua Bengio.
+\newblock Learning phrase representations using {RNN} encoder--decoder for
+  statistical machine translation.
+\newblock In \emph{Proceedings of the 2014 Conference on Empirical Methods in
+  Natural Language Processing ({EMNLP})}, pages 1724--1734, 2014.
+\newblock \doi{10.3115/v1/D14-1179}.
+
+\bibitem[Christoffersen and Diebold(2006)]{christoffersen2006financial}
+Peter~F. Christoffersen and Francis~X. Diebold.
+\newblock Financial asset returns, direction-of-change forecasting, and
+  volatility dynamics.
+\newblock \emph{Management Science}, 52\penalty0 (8):\penalty0 1273--1287,
+  2006.
+\newblock \doi{10.1287/mnsc.1060.0520}.
+
+\bibitem[Cong et~al.(2021)Cong, Li, and Wang]{cong2021tokenomics}
+Lin~William Cong, Ye~Li, and Neng Wang.
+\newblock Tokenomics: Dynamic adoption and valuation.
+\newblock \emph{Review of Financial Studies}, 34\penalty0 (3):\penalty0
+  1105--1155, 2021.
+\newblock \doi{10.1093/rfs/hhaa089}.
+
+\bibitem[Cong et~al.(2025)Cong, Feng, He, and He]{cong2025ptree}
+Lin~William Cong, Guanhao Feng, Jingyu He, and Xin He.
+\newblock Growing the efficient frontier on panel trees.
+\newblock \emph{Journal of Financial Economics}, 167:\penalty0 104024, 2025.
+\newblock \doi{10.1016/j.jfineco.2025.104024}.
+
+\bibitem[Diebold and Mariano(1995)]{diebold1995comparing}
+Francis~X. Diebold and Roberto~S. Mariano.
+\newblock Comparing predictive accuracy.
+\newblock \emph{Journal of Business \& Economic Statistics}, 13\penalty0
+  (3):\penalty0 253--263, 1995.
+\newblock \doi{10.1080/07350015.1995.10524599}.
+
+\bibitem[Fawcett(2006)]{fawcett2006introduction}
+Tom Fawcett.
+\newblock An introduction to {ROC} analysis.
+\newblock \emph{Pattern Recognition Letters}, 27\penalty0 (8):\penalty0
+  861--874, 2006.
+\newblock \doi{10.1016/j.patrec.2005.10.010}.
+
+\bibitem[Fedyk et~al.(2024)Fedyk, Kakhbod, Li, and Malmendier]{fedyk2024aissrn}
+Anastassia Fedyk, Ali Kakhbod, Peiyao Li, and Ulrike Malmendier.
+\newblock {AI} and perception biases in investments: An experimental study.
+\newblock SSRN Working Paper No.~4787249, 2024.
+
+\bibitem[Fedyk et~al.(2026)Fedyk, Kakhbod, Li, and Malmendier]{fedyk2026ai}
+Anastassia Fedyk, Ali Kakhbod, Peiyao Li, and Ulrike Malmendier.
+\newblock {AI} and perception biases in investments: An experimental study.
+\newblock \emph{Journal of Financial Economics}, 185:\penalty0 104350, 2026.
+\newblock \doi{10.1016/j.jfineco.2026.104350}.
+
+\bibitem[Fern{\'a}ndez-Delgado et~al.(2014)Fern{\'a}ndez-Delgado, Cernadas,
+  Barro, and Amorim]{fernandezdelgado2014hundreds}
+Manuel Fern{\'a}ndez-Delgado, Eva Cernadas, Sen{\'e}n Barro, and Dinani Amorim.
+\newblock Do we need hundreds of classifiers to solve real world classification
+  problems?
+\newblock \emph{Journal of Machine Learning Research}, 15:\penalty0 3133--3181,
+  2014.
+\newblock URL \url{https://www.jmlr.org/papers/v15/delgado14a.html}.
+
+\bibitem[Foley et~al.(2026{\natexlab{a}})Foley, Hartadi, Prakash, Suwanphibun,
+  and Vatsal]{foley2026nolbertcallsit}
+Kevin Foley, Jonathan Hartadi, Shivesh Prakash, Hino~Wirachapong Suwanphibun,
+  and Swapnil Vatsal.
+\newblock {NoLBERT} calls it: What managers will say, and when the market knows
+  it.
+\newblock arXiv preprint arXiv:2611.41813, 2026{\natexlab{a}}.
+
+\bibitem[Foley et~al.(2026{\natexlab{b}})Foley, Hartadi, Prakash, Suwanphibun,
+  and Vatsal]{foley2026nolbertcallsreadingearningscalls}
+Kevin Foley, Jonathan Hartadi, Shivesh Prakash, Hino~Wirachapong Suwanphibun,
+  and Swapnil Vatsal.
+\newblock {NoLBERT-Calls}: Reading earnings calls without hindsight.
+\newblock arXiv preprint arXiv:2611.19849, 2026{\natexlab{b}}.
+
+\bibitem[Foley et~al.(2026{\natexlab{c}})Foley, Hartadi, Prakash,
+  Takkallapalli, and Vatsal]{foley2026readingnewshindsightnolbert}
+Kevin Foley, Jonathan Hartadi, Shivesh Prakash, Charishma Takkallapalli, and
+  Swapnil Vatsal.
+\newblock Reading the news without hindsight: {NoLBERT} topics and the
+  cross-section of stock returns.
+\newblock arXiv preprint arXiv:2610.22745, 2026{\natexlab{c}}.
+
+\bibitem[Foley et~al.(2026{\natexlab{d}})Foley, Hartadi, Prakash, and
+  Vatsal]{foley2026wordcountscontexttopic}
+Kevin Foley, Jonathan Hartadi, Shivesh Prakash, and Swapnil Vatsal.
+\newblock From word counts to context: Topic models for asset pricing.
+\newblock arXiv preprint arXiv:2609.34169, 2026{\natexlab{d}}.
+
+\bibitem[Friedman(2001)]{friedman2001greedy}
+Jerome~H. Friedman.
+\newblock Greedy function approximation: A gradient boosting machine.
+\newblock \emph{Annals of Statistics}, 29\penalty0 (5):\penalty0 1189--1232,
+  2001.
+\newblock \doi{10.1214/aos/1013203451}.
+
+\bibitem[Gentzkow et~al.(2019)Gentzkow, Kelly, and Taddy]{gentzkow2019text}
+Matthew Gentzkow, Bryan Kelly, and Matt Taddy.
+\newblock Text as data.
+\newblock \emph{Journal of Economic Literature}, 57\penalty0 (3):\penalty0
+  535--574, 2019.
+\newblock \doi{10.1257/jel.20181020}.
+
+\bibitem[Geurts et~al.(2006)Geurts, Ernst, and Wehenkel]{geurts2006extremely}
+Pierre Geurts, Damien Ernst, and Louis Wehenkel.
+\newblock Extremely randomized trees.
+\newblock \emph{Machine Learning}, 63\penalty0 (1):\penalty0 3--42, 2006.
+\newblock \doi{10.1007/s10994-006-6226-1}.
+
+\bibitem[Glasserman and Lin(2023)]{glasserman2023lookahead}
+Paul Glasserman and Caden Lin.
+\newblock Assessing look-ahead bias in stock return predictions generated by
+  {GPT} sentiment analysis.
+\newblock arXiv preprint arXiv:2309.17322, 2023.
+
+\bibitem[Gneiting and Raftery(2007)]{gneiting2007proper}
+Tilmann Gneiting and Adrian~E. Raftery.
+\newblock Strictly proper scoring rules, prediction, and estimation.
+\newblock \emph{Journal of the American Statistical Association}, 102\penalty0
+  (477):\penalty0 359--378, 2007.
+\newblock \doi{10.1198/016214506000001437}.
+
+\bibitem[Griffin and Shams(2020)]{griffin2020bitcoin}
+John~M. Griffin and Amin Shams.
+\newblock Is {Bitcoin} really untethered?
+\newblock \emph{Journal of Finance}, 75\penalty0 (4):\penalty0 1913--1964,
+  2020.
+\newblock \doi{10.1111/jofi.12903}.
+
+\bibitem[Grinsztajn et~al.(2022)Grinsztajn, Oyallon, and
+  Varoquaux]{grinsztajn2022tree}
+L{\'e}o Grinsztajn, Edouard Oyallon, and Ga{\"e}l Varoquaux.
+\newblock Why do tree-based models still outperform deep learning on typical
+  tabular data?
+\newblock In \emph{Advances in Neural Information Processing Systems 35,
+  Datasets and Benchmarks Track}, 2022.
+\newblock \doi{10.48550/arXiv.2207.08815}.
+
+\bibitem[Gu et~al.(2020)Gu, Kelly, and Xiu]{gu2020empirical}
+Shihao Gu, Bryan Kelly, and Dacheng Xiu.
+\newblock Empirical asset pricing via machine learning.
+\newblock \emph{Review of Financial Studies}, 33\penalty0 (5):\penalty0
+  2223--2273, 2020.
+\newblock \doi{10.1093/rfs/hhaa009}.
+
+\bibitem[Hamilton(1989)]{hamilton1989new}
+James~D. Hamilton.
+\newblock A new approach to the economic analysis of nonstationary time series
+  and the business cycle.
+\newblock \emph{Econometrica}, 57\penalty0 (2):\penalty0 357--384, 1989.
+\newblock \doi{10.2307/1912559}.
+
+\bibitem[Harvey et~al.(2016)Harvey, Liu, and Zhu]{harvey2016cross}
+Campbell~R. Harvey, Yan Liu, and Heqing Zhu.
+\newblock \ldots{} and the cross-section of expected returns.
+\newblock \emph{Review of Financial Studies}, 29\penalty0 (1):\penalty0 5--68,
+  2016.
+\newblock \doi{10.1093/rfs/hhv059}.
+
+\bibitem[Hastie et~al.(2009)Hastie, Tibshirani, and
+  Friedman]{hastie2009elements}
+Trevor Hastie, Robert Tibshirani, and Jerome Friedman.
+\newblock \emph{The Elements of Statistical Learning: Data Mining, Inference,
+  and Prediction}.
+\newblock Springer, New York, second edition, 2009.
+\newblock \doi{10.1007/978-0-387-84858-7}.
+
+\bibitem[He et~al.(2022)He, Manela, Ross, and von Wachter]{he2022perpetual}
+Songrun He, Asaf Manela, Omri Ross, and Victor von Wachter.
+\newblock Fundamentals of perpetual futures.
+\newblock arXiv preprint arXiv:2212.06888, 2022.
+
+\bibitem[He et~al.(2025)He, Lv, Manela, and Wu]{he2025chronologically}
+Songrun He, Linying Lv, Asaf Manela, and Jimmy Wu.
+\newblock Chronologically consistent large language models.
+\newblock arXiv preprint arXiv:2502.21206, 2025.
+
+\bibitem[Hochberg et~al.(2022)Hochberg, Kakhbod, Li, and
+  Sachdeva]{hochberg2022patentsssrn}
+Yael~V. Hochberg, Ali Kakhbod, Peiyao Li, and Kunal Sachdeva.
+\newblock Lead inventor gender and patent citations: Evidence from causal
+  {BERT} estimation.
+\newblock SSRN Working Paper No.~4269703, 2022.
+
+\bibitem[Hochberg et~al.(2023)Hochberg, Kakhbod, Li, and
+  Sachdeva]{hochberg2023patentsnber}
+Yael~V. Hochberg, Ali Kakhbod, Peiyao Li, and Kunal Sachdeva.
+\newblock Inventor gender and patent undercitation: Evidence from causal text
+  estimation.
+\newblock NBER Working Paper 31592, National Bureau of Economic Research, 2023.
+
+\bibitem[Hochberg et~al.(2026)Hochberg, Kakhbod, Li, and
+  Sachdeva]{hochberg2026patents}
+Yael~V. Hochberg, Ali Kakhbod, Peiyao Li, and Kunal Sachdeva.
+\newblock Are patents with female inventors under-cited? evidence from text
+  estimation.
+\newblock \emph{Journal of Financial Economics}, 183:\penalty0 104307, 2026.
+\newblock \doi{10.1016/j.jfineco.2026.104307}.
+
+\bibitem[Jaquart et~al.(2021)Jaquart, Dann, and Weinhardt]{jaquart2021short}
+Patrick Jaquart, David Dann, and Christof Weinhardt.
+\newblock Short-term {bitcoin} market prediction via machine learning.
+\newblock \emph{Journal of Finance and Data Science}, 7:\penalty0 45--66, 2021.
+\newblock \doi{10.1016/j.jfds.2021.03.001}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Kelly, and Xiu]{jiang2023reimagining}
+Jingwen Jiang, Bryan Kelly, and Dacheng Xiu.
+\newblock (re-)imag(in)ing price trends.
+\newblock \emph{Journal of Finance}, 78\penalty0 (6):\penalty0 3193--3249,
+  2023.
+\newblock \doi{10.1111/jofi.13268}.
+
+\bibitem[Kakhbod and Li(2025{\natexlab{a}})]{kakhbod2025nolbert}
+Ali Kakhbod and Peiyao Li.
+\newblock {NoLBERT}: A no lookahead(back) foundational language model.
+\newblock arXiv preprint arXiv:2509.01110, 2025{\natexlab{a}}.
+
+\bibitem[Kakhbod and Li(2025{\natexlab{b}})]{kakhbod2025nolbertssrn}
+Ali Kakhbod and Peiyao Li.
+\newblock {NoLBERT}: A no lookahead(back) foundational language model for
+  empirical research.
+\newblock SSRN Working Paper No.~5428554, 2025{\natexlab{b}}.
+
+\bibitem[Kakhbod and Song(2020)]{kakhbod2020dynamic}
+Ali Kakhbod and Fei Song.
+\newblock Dynamic price discovery: Transparency vs. information design.
+\newblock \emph{Games and Economic Behavior}, 122:\penalty0 203--232, 2020.
+\newblock \doi{10.1016/j.geb.2020.04.009}.
+
+\bibitem[Kakhbod et~al.(2023{\natexlab{a}})Kakhbod, Kazempour, Livdan, and
+  Sch{\"u}rhoff]{kakhbod2023finfluencers}
+Ali Kakhbod, Seyed~Mohammad Kazempour, Dmitry Livdan, and Norman Sch{\"u}rhoff.
+\newblock Finfluencers.
+\newblock SSRN Working Paper No.~4428232, 2023{\natexlab{a}}.
+
+\bibitem[Kakhbod et~al.(2023{\natexlab{b}})Kakhbod, Livdan, Reppen, and
+  Umar]{kakhbod2023stormssrn}
+Ali Kakhbod, Dmitry Livdan, A.~Max Reppen, and Tarik Umar.
+\newblock Before the storm: Firm policies and varying recession risk.
+\newblock SSRN Working Paper No.~4385574, 2023{\natexlab{b}}.
+
+\bibitem[Kakhbod et~al.(2024{\natexlab{a}})Kakhbod, Kogan, Li, and
+  Papanikolaou]{kakhbod2024creative}
+Ali Kakhbod, Leonid Kogan, Peiyao Li, and Dimitris Papanikolaou.
+\newblock Measuring creative destruction.
+\newblock Research Paper 7234-24, MIT Sloan School of Management,
+  2024{\natexlab{a}}.
+
+\bibitem[Kakhbod et~al.(2024{\natexlab{b}})Kakhbod, Kogan, Li, and
+  Papanikolaou]{kakhbod2024creativessrn}
+Ali Kakhbod, Leonid Kogan, Peiyao Li, and Dimitris Papanikolaou.
+\newblock Measuring creative destruction.
+\newblock SSRN Working Paper No.~5008685, 2024{\natexlab{b}}.
+
+\bibitem[Kakhbod et~al.(2025{\natexlab{a}})Kakhbod, Kazempour, Livdan, and
+  Sch{\"u}rhoff]{kakhbod2025finfluencerscepr}
+Ali Kakhbod, Seyed~Mohammad Kazempour, Dmitry Livdan, and Norman Sch{\"u}rhoff.
+\newblock Finfluencers.
+\newblock CEPR Discussion Paper 20204, Centre for Economic Policy Research,
+  2025{\natexlab{a}}.
+
+\bibitem[Kakhbod et~al.(2025{\natexlab{b}})Kakhbod, Kermani, and
+  Maciel]{kakhbod2025fedmindssrn}
+Ali Kakhbod, Amir Kermani, and Bernardo Maciel.
+\newblock In the {Fed's} mind.
+\newblock SSRN Working Paper No.~5423614, 2025{\natexlab{b}}.
+
+\bibitem[Kakhbod et~al.(2026{\natexlab{a}})Kakhbod, Kermani, and
+  Maciel]{kakhbod2026fedmind}
+Ali Kakhbod, Amir Kermani, and Bernardo Maciel.
+\newblock In the {Fed's} mind.
+\newblock NBER Working Paper 35016, National Bureau of Economic Research,
+  2026{\natexlab{a}}.
+
+\bibitem[Kakhbod et~al.(2026{\natexlab{b}})Kakhbod, Livdan, Maciel, and
+  Sch{\"u}rhoff]{kakhbod2026polymarket}
+Ali Kakhbod, Dmitry Livdan, Bernardo Maciel, and Norman Sch{\"u}rhoff.
+\newblock Financial innovation and speculative expansion: Evidence from
+  {Polymarket}.
+\newblock SSRN Working Paper No.~7401198, 2026{\natexlab{b}}.
+
+\bibitem[Kakhbod et~al.(2026{\natexlab{c}})Kakhbod, Livdan, Reppen, and
+  Umar]{kakhbod2026storm}
+Ali Kakhbod, Dmitry Livdan, A.~Max Reppen, and Tarik Umar.
+\newblock Before the storm: Firm policies and varying recession risk.
+\newblock \emph{Management Science}, 72\penalty0 (12):\penalty0 10901--10920,
+  2026{\natexlab{c}}.
+\newblock \doi{10.1287/mnsc.2024.08861}.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and
+  Liu]{ke2017lightgbm}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock {LightGBM}: A highly efficient gradient boosting decision tree.
+\newblock In \emph{Advances in Neural Information Processing Systems 30}, pages
+  3146--3154, 2017.
+
+\bibitem[Kelly and Xiu(2023)]{kelly2023financial}
+Bryan Kelly and Dacheng Xiu.
+\newblock Financial machine learning.
+\newblock \emph{Foundations and Trends in Finance}, 13\penalty0 (3-4):\penalty0
+  205--363, 2023.
+\newblock \doi{10.1561/0500000064}.
+
+\bibitem[Kelly et~al.(2024)Kelly, Malamud, and Zhou]{kelly2024virtue}
+Bryan Kelly, Semyon Malamud, and Kangying Zhou.
+\newblock The virtue of complexity in return prediction.
+\newblock \emph{Journal of Finance}, 79\penalty0 (1):\penalty0 459--503, 2024.
+\newblock \doi{10.1111/jofi.13298}.
+
+\bibitem[Kelly et~al.(2019)Kelly, Pruitt, and Su]{kelly2019characteristics}
+Bryan~T. Kelly, Seth Pruitt, and Yinan Su.
+\newblock Characteristics are covariances: A unified model of risk and return.
+\newblock \emph{Journal of Financial Economics}, 134\penalty0 (3):\penalty0
+  501--524, 2019.
+\newblock \doi{10.1016/j.jfineco.2019.05.001}.
+
+\bibitem[K{\"u}nsch(1989)]{kunsch1989jackknife}
+Hans~R. K{\"u}nsch.
+\newblock The jackknife and the bootstrap for general stationary observations.
+\newblock \emph{Annals of Statistics}, 17\penalty0 (3):\penalty0 1217--1241,
+  1989.
+\newblock \doi{10.1214/aos/1176347265}.
+
+\bibitem[Levy(2025)]{levy2025caution}
+Bradford Levy.
+\newblock Caution ahead: Numerical reasoning and look-ahead bias in {AI}
+  models.
+\newblock SSRN Working Paper No.~5082861, 2025.
+
+\bibitem[Li et~al.(2024)Li, Fearnhead, Fryzlewicz, and Wang]{li2024automatic}
+Jie Li, Paul Fearnhead, Piotr Fryzlewicz, and Tengyao Wang.
+\newblock Automatic change-point detection in time series via deep learning.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 86\penalty0 (2):\penalty0 273--285, 2024.
+\newblock \doi{10.1093/jrsssb/qkae004}.
+
+\bibitem[Lin et~al.(2017)Lin, Goyal, Girshick, He, and
+  Doll{\'a}r]{lin2017focal}
+Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
+\newblock Focal loss for dense object detection.
+\newblock In \emph{Proceedings of the {IEEE} International Conference on
+  Computer Vision ({ICCV})}, pages 2999--3007, 2017.
+\newblock \doi{10.1109/ICCV.2017.324}.
+
+\bibitem[Liu and Tsyvinski(2021)]{liu2021risks}
+Yukun Liu and Aleh Tsyvinski.
+\newblock Risks and returns of {Cryptocurrency}.
+\newblock \emph{Review of Financial Studies}, 34\penalty0 (6):\penalty0
+  2689--2727, 2021.
+\newblock \doi{10.1093/rfs/hhaa113}.
+
+\bibitem[Liu et~al.(2022)Liu, Tsyvinski, and Wu]{liu2022common}
+Yukun Liu, Aleh Tsyvinski, and Xi~Wu.
+\newblock Common risk factors in {Cryptocurrency}.
+\newblock \emph{Journal of Finance}, 77\penalty0 (2):\penalty0 1133--1177,
+  2022.
+\newblock \doi{10.1111/jofi.13119}.
+
+\bibitem[L{\'o}pez~de Prado(2018)]{lopezdeprado2018advances}
+Marcos L{\'o}pez~de Prado.
+\newblock \emph{Advances in Financial Machine Learning}.
+\newblock Wiley, Hoboken, NJ, 2018.
+
+\bibitem[Lopez-Lira et~al.(2025)Lopez-Lira, Tang, and
+  Zhu]{lopezlira2025memorization}
+Alejandro Lopez-Lira, Yuehua Tang, and Mingyin Zhu.
+\newblock The memorization problem: Can we trust {LLMs}' economic forecasts?
+\newblock arXiv preprint arXiv:2504.14765, 2025.
+
+\bibitem[Ludwig et~al.(2025)Ludwig, Mullainathan, and Rambachan]{ludwig2025llm}
+Jens Ludwig, Sendhil Mullainathan, and Ashesh Rambachan.
+\newblock Large language models: An applied econometric framework.
+\newblock NBER Working Paper 33344, National Bureau of Economic Research, 2025.
+
+\bibitem[Lundberg and Lee(2017)]{lundberg2017unified}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock In \emph{Advances in Neural Information Processing Systems 30}, pages
+  4765--4774, 2017.
+
+\bibitem[Makarov and Schoar(2020)]{makarov2020trading}
+Igor Makarov and Antoinette Schoar.
+\newblock Trading and arbitrage in {cryptocurrency} markets.
+\newblock \emph{Journal of Financial Economics}, 135\penalty0 (2):\penalty0
+  293--319, 2020.
+\newblock \doi{10.1016/j.jfineco.2019.07.001}.
+
+\bibitem[Niculescu-Mizil and Caruana(2005)]{niculescu2005predicting}
+Alexandru Niculescu-Mizil and Rich Caruana.
+\newblock Predicting good probabilities with supervised learning.
+\newblock In \emph{Proceedings of the 22nd International Conference on Machine
+  Learning ({ICML})}, pages 625--632, 2005.
+\newblock \doi{10.1145/1102351.1102430}.
+
+\bibitem[Pesaran and Timmermann(1992)]{pesaran1992simple}
+M.~Hashem Pesaran and Allan Timmermann.
+\newblock A simple nonparametric test of predictive performance.
+\newblock \emph{Journal of Business \& Economic Statistics}, 10\penalty0
+  (4):\penalty0 461--465, 1992.
+\newblock \doi{10.1080/07350015.1992.10509922}.
+
+\bibitem[Pesaran and Timmermann(2002)]{pesaran2002market}
+M.~Hashem Pesaran and Allan Timmermann.
+\newblock Market timing and return prediction under model instability.
+\newblock \emph{Journal of Empirical Finance}, 9\penalty0 (5):\penalty0
+  495--510, 2002.
+\newblock \doi{10.1016/S0927-5398(02)00007-5}.
+
+\bibitem[Pesaran and Timmermann(2007)]{pesaran2007selection}
+M.~Hashem Pesaran and Allan Timmermann.
+\newblock Selection of estimation window in the presence of breaks.
+\newblock \emph{Journal of Econometrics}, 137\penalty0 (1):\penalty0 134--161,
+  2007.
+\newblock \doi{10.1016/j.jeconom.2006.03.010}.
+
+\bibitem[Platt(1999)]{platt1999probabilistic}
+John~C. Platt.
+\newblock Probabilistic outputs for support vector machines and comparisons to
+  regularized likelihood methods.
+\newblock In Alexander~J. Smola, Peter Bartlett, Bernhard Sch{\"o}lkopf, and
+  Dale Schuurmans, editors, \emph{Advances in Large Margin Classifiers}, pages
+  61--74. MIT Press, Cambridge, MA, 1999.
+
+\bibitem[Prakash et~al.(2026{\natexlab{a}})Prakash, Foley, Hartadi,
+  Suwanphibun, and Vatsal]{prakash2026nolbertcallsit}
+Shivesh Prakash, Kevin Foley, Jonathan Hartadi, Hino~Wirachapong Suwanphibun,
+  and Swapnil Vatsal.
+\newblock {NoLBERT} calls it: What managers will say, and when the market knows
+  it.
+\newblock SSRN Working Paper No.~7772063, November 2026{\natexlab{a}}.
+
+\bibitem[Prakash et~al.(2026{\natexlab{b}})Prakash, Foley, Hartadi, and
+  Vatsal]{prakash2026wordcounts}
+Shivesh Prakash, Kevin Foley, Jonathan Hartadi, and Swapnil Vatsal.
+\newblock From word counts to context: Topic models for asset pricing.
+\newblock SSRN Working Paper No.~7534559, 2026{\natexlab{b}}.
+
+\bibitem[Prakash et~al.(2026{\natexlab{c}})Prakash, Foley, Hartadi, Vatsal, and
+  Suwanphibun]{prakash2026nolbertcalls}
+Shivesh Prakash, Kevin Foley, Jonathan Hartadi, Swapnil Vatsal, and
+  Hino~Wirachapong Suwanphibun.
+\newblock {NoLBERT-Calls}: Reading earnings calls without hindsight.
+\newblock SSRN Working Paper No.~7707939, 2026{\natexlab{c}}.
+
+\bibitem[Prakash et~al.(2026{\natexlab{d}})Prakash, Foley, Vatsal, Hartadi, and
+  Takkallapalli]{prakash2026hindsight}
+Shivesh Prakash, Kevin Foley, Swapnil Vatsal, Jonathan Hartadi, and Charishma
+  Takkallapalli.
+\newblock Reading the news without hindsight: {NoLBERT} topics and the
+  cross-section of stock returns.
+\newblock SSRN Working Paper No.~7617420, 2026{\natexlab{d}}.
+
+\bibitem[Probst et~al.(2019)Probst, Boulesteix, and
+  Bischl]{probst2019tunability}
+Philipp Probst, Anne-Laure Boulesteix, and Bernd Bischl.
+\newblock Tunability: Importance of hyperparameters of machine learning
+  algorithms.
+\newblock \emph{Journal of Machine Learning Research}, 20\penalty0
+  (53):\penalty0 1--32, 2019.
+\newblock URL \url{https://www.jmlr.org/papers/v20/18-444.html}.
+
+\bibitem[Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush, and
+  Gulin]{prokhorenkova2018catboost}
+Liudmila Prokhorenkova, Gleb Gusev, Aleksandr Vorobev, Anna~Veronika Dorogush,
+  and Andrey Gulin.
+\newblock {CatBoost}: Unbiased boosting with categorical features.
+\newblock In \emph{Advances in Neural Information Processing Systems 31}, pages
+  6638--6648, 2018.
+
+\bibitem[Rapach et~al.(2010)Rapach, Strauss, and Zhou]{rapach2010out}
+David~E. Rapach, Jack~K. Strauss, and Guofu Zhou.
+\newblock Out-of-sample equity premium prediction: Combination forecasts and
+  links to the real economy.
+\newblock \emph{Review of Financial Studies}, 23\penalty0 (2):\penalty0
+  821--862, 2010.
+\newblock \doi{10.1093/rfs/hhp063}.
+
+\bibitem[Sarkar(2024)]{sarkar2024storieslm}
+Suproteem Sarkar.
+\newblock {StoriesLM}: A family of language models with time-indexed training
+  data.
+\newblock SSRN Working Paper No.~4881024, 2024.
+
+\bibitem[Sarkar and Vafa(2024)]{sarkar2024lookahead}
+Suproteem Sarkar and Keyon Vafa.
+\newblock Lookahead bias in pretrained language models.
+\newblock SSRN Working Paper No.~4754678, 2024.
+
+\bibitem[Shwartz-Ziv and Armon(2022)]{shwartzziv2022tabular}
+Ravid Shwartz-Ziv and Amitai Armon.
+\newblock Tabular data: Deep learning is not all you need.
+\newblock \emph{Information Fusion}, 81:\penalty0 84--90, 2022.
+\newblock \doi{10.1016/j.inffus.2021.11.011}.
+
+\bibitem[Sockin and Xiong(2023)]{sockin2023model}
+Michael Sockin and Wei Xiong.
+\newblock A model of cryptocurrencies.
+\newblock \emph{Management Science}, 69\penalty0 (11):\penalty0 6684--6707,
+  2023.
+\newblock \doi{10.1287/mnsc.2023.4756}.
+
+\bibitem[Urquhart(2016)]{urquhart2016inefficiency}
+Andrew Urquhart.
+\newblock The inefficiency of {Bitcoin}.
+\newblock \emph{Economics Letters}, 148:\penalty0 80--82, 2016.
+\newblock \doi{10.1016/j.econlet.2016.09.019}.
+
+\bibitem[Varma and Simon(2006)]{varma2006bias}
+Sudhir Varma and Richard Simon.
+\newblock Bias in error estimation when using cross-validation for model
+  selection.
+\newblock \emph{BMC Bioinformatics}, 7\penalty0 (1):\penalty0 91, 2006.
+\newblock \doi{10.1186/1471-2105-7-91}.
+
+\bibitem[Welch and Goyal(2008)]{welch2008comprehensive}
+Ivo Welch and Amit Goyal.
+\newblock A comprehensive look at the empirical performance of equity premium
+  prediction.
+\newblock \emph{Review of Financial Studies}, 21\penalty0 (4):\penalty0
+  1455--1508, 2008.
+\newblock \doi{10.1093/rfs/hhm014}.
+
+\bibitem[Wood et~al.(2022)Wood, Roberts, and Zohren]{wood2022slow}
+Kieran Wood, Stephen Roberts, and Stefan Zohren.
+\newblock Slow momentum with fast reversion: A trading strategy using deep
+  learning and changepoint detection.
+\newblock \emph{Journal of Financial Data Science}, 4\penalty0 (1):\penalty0
+  111--129, 2022.
+\newblock \doi{10.3905/jfds.2021.1.081}.
+
+\bibitem[Yan et~al.(2026)Yan, Tang, Gao, Jiang, and Lu]{yan2026datedgpt}
+Yutong Yan, Raphael Tang, Zhenyu Gao, Wenxi Jiang, and Yao Lu.
+\newblock {DatedGPT}: Preventing lookahead bias in large language models with
+  time-aware pretraining.
+\newblock arXiv preprint arXiv:2603.11838, 2026.
+
+\bibitem[Zhang et~al.(2021)Zhang, Bengio, Hardt, Recht, and
+  Vinyals]{zhang2021understanding}
+Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, and Oriol Vinyals.
+\newblock Understanding deep learning (still) requires rethinking
+  generalization.
+\newblock \emph{Communications of the ACM}, 64\penalty0 (3):\penalty0 107--115,
+  2021.
+\newblock \doi{10.1145/3446776}.
+
+\end{thebibliography}

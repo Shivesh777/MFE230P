@@ -1,0 +1,157 @@
+% ---------------------------------------------------------------------
+% Related literature.
+\section{Related literature}\label{sec:related}
+
+\paragraph{Machine learning and return prediction.}
+For US stocks, regression trees and neural networks roughly double the monthly out-of-sample $R^2$ of a linear model
+with size, value and momentum (0.33--0.40\% against 0.16\%), and the gains come from interactions among predictors
+\citep{gu2020empirical}. The same study finds that networks do best with three hidden layers and attributes the
+decline beyond that to a small sample and a low signal-to-noise ratio. \citet{kelly2024virtue} argue that complexity
+is a virtue: in theory, ridge regressions with more parameters than observations raise the Sharpe ratio of a timing
+strategy, and in monthly US market data their random-feature models have negative out-of-sample $R^2$ yet earn
+significant alphas and cut exposure ahead of 14 of the 15 recessions in their test sample. \citet{kelly2023financial}
+survey the field. Price paths themselves can be inputs, as when convolutional networks read images of past prices and
+volume to predict stock returns \citep{jiang2023reimagining}. Other designs let factor loadings depend on
+characteristics \citep{kelly2019characteristics}, estimate the stochastic discount factor with deep networks
+\citep{chen2024deep} or grow test assets on panel trees \citep{cong2025ptree}. When many learners are fit to the same
+data, the spread of their forecasts behaves like disagreement among investors and predicts returns
+\citep{bali2023mfd}, and the predictability that machine-learning signals find is concentrated in stocks that are
+hard to arbitrage and weakens under economic restrictions \citep{avramov2023machine}. Interpretable models need not
+give up accuracy. For corporate bonds, a glass-box model, an explainable boosting machine whose additive shape
+functions and pairwise interactions can be read directly, forecasts returns about as well as random forests and
+XGBoost and shows that changes in financial and macroeconomic uncertainty carry most of the signal
+\citep{bell2026glassbox,bell2024glassboxnber,bell2024glassboxssrn}. In the same study, SHAP explanations
+\citep{lundberg2017unified} of the random forest and XGBoost agree with the glass-box model on main effects and
+differ on interactions. AlphaGlass trains an additive portfolio rule, one shape function per characteristic, end to
+end on the Sharpe ratio \citep{bell2026alphaglass,bell2026alphaglassssrn}, and an interpretable mortgage-scoring model
+with a built-in fairness constraint narrows the shortfall for minority borrowers \citep{bell2025fairness}. Language
+models can also stand in for people: asked to answer an investment survey, they reproduce how preferences differ with
+income, gender and age, but by default answer like young, high-income investors \citep{fedyk2026ai,fedyk2024aissrn}.
+Our setting is much smaller: one asset, a binary target and a daily horizon. Table~\ref{tab:understanding} does the
+job that shape functions do in a glass-box model. For each learner, it states what the model fits and what our
+diagnostics show.
+
+\paragraph{Trees, neural networks and tuning on tabular data.}
+Our learners are standard: random forests \citep{breiman2001random}, extremely randomised trees
+\citep{geurts2006extremely}, gradient boosting \citep{friedman2001greedy} in its XGBoost, LightGBM and CatBoost
+implementations \citep{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}, and the penalised linear,
+discriminant, nearest-neighbour, kernel and neural models of \citet{hastie2009elements}. On 45 medium-sized tabular
+benchmarks, with training sets capped at 10{,}000 rows and about 400 random-search iterations per model, tree
+ensembles beat multilayer perceptrons, residual networks and two transformer architectures at every tuning budget
+\citep{grinsztajn2022tree}. The authors trace the gap to three properties of neural networks: a bias toward overly
+smooth functions, sensitivity to uninformative features and invariance to rotations of the inputs. XGBoost also beats
+recent deep tabular models in \citet{shwartzziv2022tabular}, and random forests rank among the best of 179 classifiers
+on 121 data sets in \citet{fernandezdelgado2014hundreds}. Tuning is a second source of differences between learners.
+Across 38 binary classification data sets, SVMs and elastic nets gain most from tuning relative to good defaults, and
+random forests least \citep{probst2019tunability}. Random search \citep{bergstra2012random} and tree-structured Parzen
+estimators \citep{bergstra2011algorithms,akiba2019optuna} are the usual search methods. Search has its own risk.
+\citet{cawley2010overfitting} show that the variance of a model-selection criterion lets the optimiser fit the noise in
+it, so that the resulting optimism can be as large as the differences between learning algorithms;
+\citet{varma2006bias} make the same point for cross-validated error estimates. Deep networks can also fit randomly
+labelled data perfectly \citep{zhang2021understanding}, so a good training fit says little about generalisation. Our
+time series shows the same patterns: tuning helps the penalised linear models and hurts boosting and MLPs
+(Section~\ref{sec:tuning}), and the validation scores of the selected settings overstate test AUC by 0.05--0.07
+(Section~\ref{sec:overfit}).
+
+\paragraph{Predicting cryptocurrency returns.}
+Cryptocurrency returns have little exposure to the stock, currency, commodity and macroeconomic factors that price
+traditional assets. Cryptocurrency momentum and investor attention, measured by Google searches and Twitter posts,
+predict them at weekly horizons. At the daily horizon, Bitcoin's momentum coefficient is statistically significant,
+but the $R^2$ is at most about one percent and bootstrapped $t$-statistics are much smaller than conventional ones
+\citep{liu2021risks}. A market, a size and a momentum factor capture the cross-section of cryptocurrency returns
+\citep{liu2022common}. Bitcoin's early price history was informationally inefficient
+\citep{urquhart2016inefficiency}, exchanges were segmented enough to leave large and recurrent arbitrage spreads
+\citep{makarov2020trading}, and stablecoin issuance timed after market declines supported prices
+\citep{griffin2020bitcoin}. Equilibrium models value cryptocurrencies through adoption, network effects and
+transactional benefits \citep{cong2021tokenomics,sockin2023model,biais2023equilibrium}, quantities that hourly price
+data do not observe. The design closest to ours is that of \citet{jaquart2021short}, who train recurrent networks,
+gradient boosting, random forests and logistic regression on technical, blockchain, sentiment and cross-asset features
+to forecast Bitcoin's direction 1 to 60 minutes ahead. Their accuracy rises with the horizon, from 51.9\% to 56.0\%
+for the best model, and every strategy loses money after 30 basis points of round-trip costs. Market design also plays
+a part at these frequencies. Cryptocurrency venues that differ in trading speed segment traders, and the difference
+raises fees \citep{back2022segmented}; post-trade transparency delays price discovery but makes it complete once it
+occurs \citep{kakhbod2020dynamic}. Perpetual futures, the most popular cryptocurrency derivatives, deviate from their
+no-arbitrage prices by more than currency futures do, with deviations that comove across coins and shrink over time
+\citep{he2022perpetual}. On social media, most financial influencers are unskilled or antiskilled, their optimistic
+posts precede price reversals, and the less skilled have more followers
+\citep{kakhbod2023finfluencers,kakhbod2025finfluencerscepr}. On Polymarket, a blockchain-based prediction market, new
+contracts that split an existing claim mainly draw in new investors and expand speculative positions
+\citep{kakhbod2026polymarket}. We cover horizons from one hour to one week, between the minute-level tests of
+\citet{jaquart2021short} and the daily and weekly regressions of \citet{liu2021risks}, with an eight-year test
+period. Our inputs include derivatives positioning (funding rates and open interest), which does not forecast
+direction in our sample.
+
+\paragraph{Instability, regimes and change points.}
+Return predictors are unstable. In \citet{welch2008comprehensive}, almost no equity-premium predictor beats the
+historical mean out of sample over the three decades to 2004, much of the in-sample success of the others comes from
+the 1973--75 oil shock, and parameter-stability tests reject for nearly all of them. Combining forecasts across
+predictors makes out-of-sample gains more consistent \citep{rapach2010out}. Breaks also turn the choice of estimation
+window into a bias--variance trade-off. Data from before a break bias the forecast but reduce its variance, so they
+help when the break is small, the signal-to-noise ratio is low or the post-break sample is short, and averaging
+forecasts across windows works well when the size of the break is uncertain \citep{pesaran2007selection}.
+\citet{pesaran2002market} apply window selection to market timing. Regime-switching models treat breaks as recurrent
+states \citep{hamilton1989new,ang2012regime}, and Bayesian online change-point detection updates the probability of a
+break as each observation arrives \citep{adams2007bayesian}. \citet{wood2022slow} feed the location and severity of
+a Gaussian-process change point into a deep momentum network trained on the Sharpe ratio, which raises the strategy's
+Sharpe ratio by about a third over 1995--2020 and by about two thirds over 2015--2020. \citet{li2024automatic} recast
+change-point detection as supervised classification: a neural network trained on simulated series can represent
+CUSUM-type tests, with an error bound that shrinks as the training sample grows. Changing risk also shapes decisions.
+Firms time precautionary issuance, payout and investment to variation in recession risk, small firms less than large
+ones \citep{kakhbod2026storm,kakhbod2023stormssrn}. Worsening public news changes how much investors gain from private
+information, which can amplify a crisis \citep{ahnert2017information,ahnert2016informationssrn}. Since Volcker, the
+Federal Reserve has responded more aggressively to inflation it attributes to demand
+\citep{kakhbod2026fedmind,kakhbod2025fedmindssrn}, and the tightening that began in 2022 cut mortgage lending mainly
+through debt-to-income limits \citep{bosshardt2024credit,bosshardt2023creditnber,bosshardt2023creditssrn}. Our sample
+spans the 2020 crash, the 2021 boom, the 2022 tightening and the spot-ETF period, and the share of up-days moves
+between 42\% and 66\% across quarters. The gain from an expanding window (Section~\ref{sec:ext}) is the window
+trade-off of \citet{pesaran2007selection} at work, and our change-point features follow \citet{li2024automatic} and
+\citet{wood2022slow}.
+
+\paragraph{Evaluating directional forecasts.}
+Direction can be predictable when the mean is not. If the expected return is positive, the probability of a positive
+return falls as volatility rises, so volatility dynamics alone make signs predictable.
+\citet{christoffersen2006financial} show that this dependence is weak at daily horizons, where expected returns are
+tiny, and at annual horizons, where volatility is hard to forecast, and strongest in between; sign autocorrelations
+and standard market-timing tests can miss it. \citet{pesaran1992simple} give a test of directional accuracy and
+\citet{diebold1995comparing} a test of equal predictive accuracy. With overlapping labels we use a block bootstrap
+instead \citep{kunsch1989jackknife}. We report the area under the ROC curve for ranking \citep{fawcett2006introduction}
+and log loss, a strictly proper scoring rule \citep{gneiting2007proper}, for the quality of probabilities.
+Margin-based and boosted models need recalibration before their scores can be read as probabilities
+\citep{platt1999probabilistic,niculescu2005predicting}. Searching over many models raises the bar for significance
+\citep{harvey2016cross} and the probability that the best backtest is overfit \citep{bailey2017probability}; purged
+cross-validation and meta-labeling address leakage through overlapping labels and the choice of which signals to act
+on \citep{lopezdeprado2018advances}. In our data the 24-hour signal is weak, as \citet{christoffersen2006financial}
+would lead one to expect at a daily horizon. The stronger 1-hour signal is a short-term reversal, which points to
+microstructure effects.
+
+\paragraph{Look-ahead and point-in-time evaluation.}
+Backtests can also leak information from the future. Pretrained language models can carry knowledge of the future into
+a historical test \citep{sarkar2024lookahead} and recall economic data from their training period
+\citep{lopezlira2025memorization}; \citet{glasserman2023lookahead} and \citet{levy2025caution} document the
+consequences for return prediction and numerical reasoning, and \citet{ludwig2025llm} set out when model outputs can be
+used in econometric work. Point-in-time models remove look-ahead by construction: StoriesLM \citep{sarkar2024storieslm},
+ChronoBERT \citep{he2025chronologically}, DatedGPT \citep{yan2026datedgpt} and NoLBERT, a DeBERTa-v3 encoder of about
+109 million parameters pretrained only on text from 1976 to 1995 that matches or beats domain-specific encoders on
+standard language benchmarks \citep{kakhbod2025nolbert,kakhbod2025nolbertssrn}. NoLBERT has since been used to build
+topics from financial news for the cross-section of stock returns
+\citep{foley2026readingnewshindsightnolbert,prakash2026hindsight}. It has been adapted to earnings calls as
+NoLBERT-Calls, which matches analysts' questions to managers' answers at least as well as encoders adapted from
+FinBERT, DeBERTa or ChronoBERT; for any of these encoders, having read the test years is worth about a point of
+retrieval accuracy at most \citep{foley2026nolbertcallsreadingearningscalls,prakash2026nolbertcalls}. It has also been
+used to forecast which words executives will say on earnings calls, where a week before the call it adds information
+to prediction-market prices \citep{foley2026nolbertcallsit,prakash2026nolbertcallsit}. Two findings of the news study
+carry over to our setting: the specification with the best validation score had negative test-period Sharpe ratios,
+and an equal-weight combination of all text readers and models earned net Sharpe ratios above one without beating a
+price-only ensemble \citep{foley2026readingnewshindsightnolbert,prakash2026hindsight}. Topics can be built from word
+counts or from contextual sentence embeddings; the embedding-based topics are more coherent, though the available tests
+do not show that they forecast returns better \citep{foley2026wordcountscontexttopic,prakash2026wordcounts}. This work
+belongs to a wider use of text as data in finance \citep{gentzkow2019text}, which includes narrative factors from the
+\emph{Wall Street Journal} \citep{bybee2023narrative}, firms' exposure to creative destruction measured from the
+similarity of their 10-K filings to other firms' new patents \citep{kakhbod2024creative,kakhbod2024creativessrn}, the
+under-citation of patents with a female lead inventor estimated with a causal text model
+\citep{hochberg2026patents,hochberg2023patentsnber,hochberg2022patentsssrn}, and patent claims that separate
+intangibles improving a firm's own processes from those built into its products \citep{chen2023process}. Our paper
+uses no text, but it applies the same discipline to prices. Labels are purged at every training boundary, every
+hyperparameter is chosen inside the walk-forward, and all choices were frozen on 2019--2022 before a single run on
+2023--2026. Social-media and news signals are the natural next inputs for Bitcoin, and the point-in-time encoders
+above show how to add them without hindsight.

@@ -1,0 +1,40 @@
+\section{Introduction}\label{sec:intro}
+Can a machine-learning model tell whether Bitcoin will be higher or lower 24 hours from now? The question is a clean
+test of supervised learning in finance. The target is binary and balanced, hourly data are plentiful, and the signal
+is known to be weak. Bitcoin's daily momentum is statistically significant but explains at most about one percent of
+the variation in next-day returns \citep{liu2021risks}, and the best machine-learning forecasts of its direction one
+to sixty minutes ahead are right 52--56\% of the time \citep{jaquart2021short}. With so little signal, differences
+between models depend less on their flexibility than on how they trade bias against variance, how they are tuned and
+how they cope when the data-generating process drifts. That makes it a good setting for asking \emph{why} a model wins
+or loses. It also tests whether the ranking of learners found for US stocks, where regression trees and neural
+networks roughly double the out-of-sample $R^2$ of a linear benchmark \citep{gu2020empirical}, carries over to a single
+volatile asset at a short horizon.
+
+This study began with a narrower question: whether a neural change-point detector, trained only on simulated series
+\citep{li2024automatic} and inspired by the change-point features of \citet{wood2022slow}, could improve tree-based
+forecasts directly or through a meta-labeling gate \citep{lopezdeprado2018advances}. Its development results were
+mixed, and configurations selected on validation did not beat the baseline. Here we widen the scope in four ways.
+First, we compare \nModels{} learners from eight families (penalised linear, generative, instance-based, SVM, single
+tree, bagging, boosting and neural networks) with classical baselines (AR, a Kalman filter, $k$-means regimes and
+a momentum rule), all tuned with the same budget under the same purged walk-forward protocol (Sections~\ref{sec:models}
+and~\ref{sec:protocol}). Second, for every model we measure overfitting (the train--test gap), noisy tuning
+(validation optimism), calibration drift, the effect of more data (learning curves) and the effect of the loss
+function or kernel (Section~\ref{sec:results}). Third, we test expanding against rolling windows, monthly retraining,
+funding-rate, ETH and open-interest data, and horizons from 1 hour to 1 week (Section~\ref{sec:ext}). Fourth, we froze
+all choices on 2019--2022 and then ran the protocol once on 2023--2026, a period none of us had used.
+
+The main finding is negative. No model ranks next-day direction much better than chance (pooled test AUC between 0.50
+and 0.54). Flexible learners (boosting, deep MLPs, RBF SVMs) reach in-sample AUCs of 0.7--1.0, yet out of sample they
+do no better than a ridge logit or a one-variable momentum rule. A weak but persistent ranking signal \emph{within}
+each quarter (AUC above 0.5 in about four quarters out of five) is diluted when the quarters are pooled, because the
+share of up-days moves from quarter to quarter and no model forecasts that level. Change-point features do not change
+this. Table~\ref{tab:understanding} summarises each model, when to use it and what we found.
+
+Section~\ref{sec:related} relates these results to the literature. The ranking of learners is the reverse of the one
+found for US stocks. The weak results of neural networks agree with benchmarks on tabular data, and the gains from
+tuning the penalty of linear models agree with studies of tunability. The faint 24-hour signal and the stronger 1-hour
+signal are in line with the evidence on cryptocurrency momentum and on minute-level Bitcoin prediction. The drifting
+base rate is a form of the instability that defeats equity-premium predictors, and the gain from an expanding window
+is the bias--variance trade-off of estimation windows under structural breaks. Throughout, we follow the point-in-time
+discipline that recent work applies to language models: nothing used to fit, tune or select a model postdates the
+hour it forecasts.

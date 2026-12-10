@@ -1,0 +1,64 @@
+\section{Data and prediction task}\label{sec:data}
+\paragraph{Data.} We use Binance BTC/USDT spot hourly bars (open, high, low, close, volume, number of trades and
+taker-buy volume) from August 2017 to 4 December 2026, 81{,}393 bars from the exchange's public archive. An earlier
+version of this study used KuCoin bars for 2019--2022; we keep that series for a robustness check that reproduces
+the original protocol (Section~\ref{sec:robust}).
+
+\paragraph{Target.} At each hourly close $t$ we predict $y_t=\mathbf 1\{P_{t+24\text{h}}>P_t\}$, the sign of the
+next-day return, with the end point matched by clock time so that missing bars cannot shift it. Labels overlap: consecutive hours
+share 23 of their 24 hours of future returns. Figure~\ref{fig:data} shows the price path and the share of up-days by
+quarter, which ranges from 42\% to 66\%. This drift in the base rate matters for the results.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/fig_data.pdf}
+\caption{BTC/USDT (log scale) and the share of hours whose next-24h return is positive, by quarter. Shading marks
+the development period (16 quarterly test blocks, 2019--2022) and the final out-of-sample period (16 blocks,
+2023--2026).}\label{fig:data}
+\end{figure}
+
+\paragraph{Features.} All features are causal (computed from bars closed at or before $t$) and stationary,
+except the raw price in the earlier nine-feature set. The main set (FX, 25 numeric inputs) contains log returns over 1, 3,
+6, 12, 24, 72 and 168 hours; three moving-average spreads; distance to the 30-day mean; a 24h $z$-score and price
+acceleration; realised volatility over 12, 24 and 168 hours and their ratio; the 24h high--low range; RSI(14); a
+24h efficiency ratio; drawdown from the 7-day high; 72h skewness; volume and trade-count $z$-scores; and the 24h
+taker-buy imbalance. Two calendar variables, hour of day (24 levels) and weekday (7 levels), are the only
+categorical inputs. Appendix Table~\ref{tab:features} gives exact definitions. The earlier nine-feature set (F9)
+and the five neural change-point (CP) features of the earlier version are used in ablations.
+
+\section{Models}\label{sec:models}
+Table~\ref{tab:understanding} lists every learner, the loss it minimises (or the greedy criterion it follows), the
+hyperparameters we tuned, and its textbook strengths and weaknesses. Three groups of models need inputs prepared
+differently. Distance- and gradient-based models (linear, LDA/QDA, kNN, SVM, neural nets) get inputs winsorised at
+the 0.5/99.5\% training quantiles and standardised, with calendar variables one-hot encoded. Tree models get raw
+inputs with integer calendar codes, since splits are invariant to monotone transforms. CatBoost receives hour and
+weekday as native categorical features. Tree ensembles are random forests \citep{breiman2001random}, extra trees \citep{geurts2006extremely} and
+gradient-boosted trees in three implementations \citep{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}.
+Neural nets are written in PyTorch: an MLP with 1, 3 or 5 hidden ReLU layers
+trained with AdamW and early stopping, and a one-layer GRU \citep{cho2014learning} that reads the last 48 hours of five scaled
+series. Classical baselines are a constant (training up-rate), a momentum rule (logit on the 24h return), an
+AR($p$) model on hourly returns iterated 24 steps ahead with $p$ chosen by AIC, a local-linear-trend Kalman filter
+whose 24h slope forecast is mapped to a probability with its predictive variance, and $k$-means regimes that predict
+the training up-rate of the nearest cluster.
+
+\input{tab_understanding}
+
+\section{Validation protocol}\label{sec:protocol}
+\paragraph{Walk-forward with purging.} Test blocks are calendar quarters. For each block the model sees the
+preceding 365 days. A training hour is used only if its 24h label is complete before the first test hour, which
+removes leakage through overlapping labels. Inside the window, the last 20\% (also purged) is a validation block.
+This gives 16 development blocks (2019Q1--2022Q4, \nDevRows{} test hours) and 16 final blocks (2023Q1--2026Q4,
+\nOosRows{} test hours). The training window slides, so every model is refitted each quarter.
+
+\paragraph{Tuning.} Every model gets the same treatment: \nTrials{} trials of the tree-structured Parzen estimator \citep{bergstra2011algorithms}
+in Optuna \citep{akiba2019optuna} per block, minimising validation log loss over the search spaces in Appendix Table~\ref{tab:spaces}. Boosting and
+neural nets use the validation block for early stopping. The selected setting is refitted on the full window, with
+the number of boosting rounds or epochs scaled by the larger sample. SVMs output margins, not probabilities. We map
+margins to probabilities with Platt scaling \citep{platt1999probabilistic} fitted on the validation block. ``Default'' runs use library
+defaults with no tuning.
+
+\paragraph{Metrics and uncertainty.} The headline metric is the area under the ROC curve (AUC) of test-block
+predictions pooled over all blocks. AUC measures ranking skill and does not depend on a threshold. We also report
+directional accuracy, log loss (probability quality; a constant forecast of 0.5 scores 0.693) and the
+mean of the per-block AUCs, which measures within-quarter ranking. Hourly labels overlap, so we compute 95\%
+intervals with a block bootstrap that resamples whole calendar weeks \citep{kunsch1989jackknife}. The same resamples give paired
+intervals for differences against the ridge logit.
