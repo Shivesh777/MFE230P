@@ -9,3 +9,10 @@ paper/*.log
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.out
+paper_arxiv/*.aux
+paper_arxiv/*.log
+paper_arxiv/*.fls
+paper_arxiv/*.fdb_latexmk
+paper_arxiv/*.out
+paper_arxiv/*.blg
+paper_arxiv/arxiv_submission.zip

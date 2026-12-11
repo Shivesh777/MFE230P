@@ -2,7 +2,8 @@
 \paragraph{Data.} We use Binance BTC/USDT spot hourly bars (open, high, low, close, volume, number of trades and
 taker-buy volume) from August 2017 to 4 December 2026, 81{,}393 bars from the exchange's public archive. An earlier
 version of this study used KuCoin bars for 2019--2022; we keep that series for a robustness check that reproduces
-the original protocol (Section~\ref{sec:robust}).
+the original protocol (Section~\ref{sec:robust}). The data, the code and every model prediction are public at
+\url{https://github.com/Shivesh777/MFE230P}.
 
 \paragraph{Target.} At each hourly close $t$ we predict $y_t=\mathbf 1\{P_{t+24\text{h}}>P_t\}$, the sign of the
 next-day return, with the end point matched by clock time so that missing bars cannot shift it. Labels overlap: consecutive hours

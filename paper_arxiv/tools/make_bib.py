@@ -1,12 +1,16 @@
-"""Write references.bib from the verified Crossref records (doi_meta_all.json) plus hand-written entries.
+"""Write ../references.bib from the Crossref records in tools/doi_meta_all.json plus hand-written entries.
 
-Every DOI below was checked with the lit-review helper verify_dois (title, first author and year compared
-with the paper meant). Entries without a DOI (JMLR, NeurIPS, book chapters, arXiv-only papers) are in MANUAL.
+Usage: python tools/make_bib.py
+
+Every DOI was checked against Crossref and doi.org (title, first author and year compared with the
+intended paper). Entries without a DOI (JMLR, NeurIPS, book chapters, arXiv-only papers) are in MANUAL.
 """
 import json, re, sys
 
-META = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/results/doi_meta_all.json'
-OUT = sys.argv[2] if len(sys.argv) > 2 else 'references.bib'
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+META = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'doi_meta_all.json')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'references.bib')
 data = json.load(open(META))
 dois, meta = data['dois'], data['meta']
 
